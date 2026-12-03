@@ -34,9 +34,8 @@
     };
   </script>
 
-  <!-- Firebase v10.12.2 Compat SDKs (App + Auth + Realtime Database) -->
+  <!-- Firebase v10.12.2 Compat SDKs (App + Realtime Database only) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070d19] dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 transition-colors duration-300 overflow-x-hidden">
@@ -67,15 +66,15 @@
           </div>
           <div class="flex flex-col min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-                MR. YU LAB
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate" data-i18n="brandTitle">
+                Mr. Yu Prep Room
               </span>
               <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/10 dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 truncate">
                 宣道會陳朱素華紀念中學
               </span>
             </div>
             <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-0.5 truncate" data-i18n="brandSub">
-              余老師數理互動教學室 · Christian Alliance SW Chan Memorial College
+              余老師數理互動教學室 · 宣道會陳朱素華紀念中學
             </span>
           </div>
         </a>
@@ -90,15 +89,15 @@
           </a>
         </nav>
 
-        <!-- Right Controls: Cloud Sync Pill + Admin + Lang + Theme -->
+        <!-- Right Controls: Cloud Status Pill + Admin + Lang + Theme -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Subtle Cloud Sync Status Pill -->
-          <div id="navCloudPill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300" title="Firebase Cloud Sync Status">
+          <!-- Clickable Cloud Sync Status Pill -->
+          <button id="navCloudPill" type="button" onclick="openDiagnosticsModal()" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-cyan-500 transition-colors" title="Cloud Sync Diagnostics">
             <span id="navCloudDot" class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
             <span id="navCloudText">Syncing...</span>
-          </div>
+          </button>
 
-          <!-- Discreet Admin Backend Button (with green dot when signed in) -->
+          <!-- Discreet Admin Backend Button -->
           <button id="navAdminBtn" type="button" onclick="openAdminModal()" class="relative inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 transition-all shadow-sm" title="Admin Backend">
             <span id="navAdminAuthDot" class="hidden w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-emerald-400/30"></span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -128,7 +127,7 @@
       <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/70 space-y-1">
         <div class="px-3 py-1.5 flex items-center justify-between text-[11px] font-bold text-cyan-600 dark:text-cyan-400">
           <span>宣道會陳朱素華紀念中學 · CASWCMC</span>
-          <span id="mobileCloudText" class="text-slate-500 dark:text-slate-400">Syncing...</span>
+          <button type="button" onclick="openDiagnosticsModal()" id="mobileCloudText" class="text-slate-500 dark:text-slate-400 underline">Syncing...</button>
         </div>
         <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navAbout">01 About Mr. Yu</a>
         <a href="#vault" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navVault">02 Teaching Tools</a>
@@ -149,7 +148,6 @@
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
               <span data-i18n="heroSchoolBadge">宣道會陳朱素華紀念中學 · Christian Alliance SW Chan Memorial College</span>
             </div>
-            <!-- Gold Trophy Award Badge -->
             <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 to-yellow-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-extrabold shadow-sm">
               <span>🏆</span>
               <span data-i18n="heroAwardBadge">HKedCity Innovative Teacher Award 2021 Winner</span>
@@ -169,7 +167,7 @@
             Interactive physics &amp; science simulations, AI-assisted inquiry labs, classroom management apps, and knowledge management dashboards—crafted for hands-on secondary learning at Christian Alliance SW Chan Memorial College.
           </p>
 
-          <!-- Primary Jump Buttons -->
+          <!-- Primary CTA -->
           <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a href="#vault" class="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white hover:opacity-90 shadow-lg shadow-cyan-500/20 transition-all">
               <span>🚀</span>
@@ -221,23 +219,23 @@
           </button>
         </div>
 
-        <!-- 4-Column Metric Bar -->
+        <!-- 4-Column Stat Strip -->
         <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3.5">
-            <div id="metricTotalTools" class="text-2xl sm:text-3xl font-extrabold text-cyan-500 dark:text-cyan-400">15</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric1">Curated Interactive Tools</div>
+            <div id="metricTotalTools" class="text-2xl sm:text-3xl font-extrabold text-cyan-500 dark:text-cyan-400">15+</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric1">Interactive Tools</div>
           </div>
           <div class="rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3.5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500 dark:text-amber-400">2021</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric2">HKedCity Innovative Teacher</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500 dark:text-amber-400">4</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric2">Core Categories</div>
           </div>
           <div class="rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3.5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-500 dark:text-emerald-400">24/7</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric3">Bilingual &amp; iPad-Ready</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-500 dark:text-emerald-400">Live</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric3">Real-Time Cloud Sync</div>
           </div>
           <div class="rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3.5">
-            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-500 dark:text-indigo-400">100%</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric4">Classroom-Tested at CASWCMC</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-500 dark:text-indigo-400">EN/中</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-tight" data-i18n="metric4">Bilingual &amp; iPad Ready</div>
           </div>
         </div>
       </div>
@@ -257,7 +255,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Profile Identity Card -->
+          <!-- Profile Role Card -->
           <div class="lg:col-span-5 rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-slate-900 via-[#0c162d] to-slate-950 text-white border border-slate-800 shadow-xl relative overflow-hidden flex flex-col justify-between">
             <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-500/20 blur-2xl"></div>
             <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-indigo-500/20 blur-2xl"></div>
@@ -275,11 +273,11 @@
                   <p class="text-xs sm:text-sm text-cyan-300 font-semibold mt-0.5" data-i18n="profileRole">
                     Physics &amp; Integrated Science Panel Head
                   </p>
-                  <p class="text-[11px] text-slate-300 mt-0.5">Christian Alliance SW Chan Memorial College</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="profileForms">F.1–F.3 Science &amp; F.4–F.6 HKDSE Physics · CASWCMC</p>
                 </div>
               </div>
 
-              <!-- Prominent Gold Trophy Award Highlight Box -->
+              <!-- Gold Trophy Award Highlight Box -->
               <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-amber-500/10 border border-amber-400/40 flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">🏆</div>
                 <div>
@@ -291,14 +289,13 @@
 
               <!-- Tech & EdTech Badges -->
               <div class="mt-5 flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">CUHK Science Alumnus</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">HTML5 Canvas &amp; SVG</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">AI Socratic Tutor</span>
-                <span class="px-2.5 py-1 rounded-lg bg-cyan-400/20 text-[11px] font-semibold text-cyan-200 border border-cyan-400/30">iPad Classroom Ready</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">HTML5 Physics Sims</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">Firebase Live Labs</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">AI Socratic Inquiry</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-400/20 text-[11px] font-semibold text-cyan-200 border border-cyan-400/30">HKDSE Analytics</span>
               </div>
             </div>
 
-            <!-- Quick Links -->
             <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2.5">
               <a href="#vault" class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-950 hover:bg-cyan-300 transition-colors" data-i18n="btnExploreShort">
                 🚀 Explore Tools
@@ -325,29 +322,29 @@
               <div class="w-11 h-11 rounded-2xl bg-cyan-500/10 dark:bg-cyan-400/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-3.5">🎓</div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400" data-i18n="qual2Tag">Leadership</span>
               <h3 class="mt-1 text-base font-extrabold text-slate-900 dark:text-white" data-i18n="qual2Title">Physics &amp; Integrated Science Panel Head</h3>
-              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual2Sub">物理科及綜合科學科科主任</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual2Sub">物理科及綜合科學科科主任 · F.1–F.6</p>
               <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="qual2Desc">
                 Leading curriculum innovation, inquiry-based laboratory design, and digital assessment analytics at Christian Alliance SW Chan Memorial College.
               </p>
             </div>
 
             <div class="rounded-3xl p-5 sm:p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-3.5">🏛️</div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="qual3Tag">Academic Background</span>
-              <h3 class="mt-1 text-base font-extrabold text-slate-900 dark:text-white" data-i18n="qual3Title">CUHK Science Alumnus &amp; HKDSE Physics Educator</h3>
-              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual3Sub">香港中文大學理學院校友 · HKDSE 物理教育者</p>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-3.5">⚡</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-i18n="qual3Tag">Interactive Labs</span>
+              <h3 class="mt-1 text-base font-extrabold text-slate-900 dark:text-white" data-i18n="qual3Title">HTML5 Simulations &amp; Firebase Live Classrooms</h3>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual3Sub">HTML5 互動模擬與即時雲端課堂</p>
               <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="qual3Desc">
-                Empowering secondary students through error-tolerant experimentation, visible growth tracking, and deliberate practice across all five HKDSE Physics books.
+                Empowering students through error-tolerant virtual experiments, real-time classroom data collection, and instant visual feedback on iPads.
               </p>
             </div>
 
             <div class="rounded-3xl p-5 sm:p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 shadow-sm">
               <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-3.5">🤖</div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="qual4Tag">EdTech &amp; AI</span>
-              <h3 class="mt-1 text-base font-extrabold text-slate-900 dark:text-white" data-i18n="qual4Title">AI-Enhanced Science &amp; Interactive Lab Developer</h3>
-              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual4Sub">AI 互動科學及物理實驗室開發者</p>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="qual4Tag">AI &amp; Analytics</span>
+              <h3 class="mt-1 text-base font-extrabold text-slate-900 dark:text-white" data-i18n="qual4Title">AI Socratic Inquiry &amp; HKDSE Data Analytics</h3>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qual4Sub">AI 探究導師與 HKDSE 數據分析</p>
               <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="qual4Desc">
-                Building bespoke HTML5 simulations, AI Socratic inquiry tutors, real-time classroom reward systems, and student ability dashboards.
+                Combining AI-assisted scientific inquiry tutors with student ability dashboards across Junior Science and all five HKDSE Physics books.
               </p>
             </div>
           </div>
@@ -402,6 +399,7 @@
           <!-- Hot Keyword Filter Chips -->
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="hotKeywords">Hot:</span>
+            <button type="button" onclick="applyHotKeyword('')" class="hot-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 transition-colors" data-kw="">All</button>
             <button type="button" onclick="applyHotKeyword('Simulation')" class="hot-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors" data-kw="Simulation">#Simulation</button>
             <button type="button" onclick="applyHotKeyword('AI')" class="hot-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors" data-kw="AI">#AI</button>
             <button type="button" onclick="applyHotKeyword('HKDSE')" class="hot-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors" data-kw="HKDSE">#HKDSE</button>
@@ -442,16 +440,15 @@
             宣道會陳朱素華紀念中學 · Christian Alliance SW Chan Memorial College
           </div>
           <p class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400" data-i18n="footerSub">
-            Mr. Yu (余老師) — Physics &amp; Integrated Science Panel Head · 教城教師獎創新教師獎2021得獎者
+            Mr. Yu (余老師) — 教城教師獎創新教師獎2021得獎者
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Subtle Live Cloud Sync Status Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+          <button type="button" onclick="openDiagnosticsModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-cyan-500 transition-colors">
             <span id="footerCloudDot" class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
             <span id="footerCloudText">Syncing...</span>
-          </div>
+          </button>
 
           <button type="button" onclick="openAdminModal()" class="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-colors" data-i18n="footerAdminBtn">
             🔒 Admin / 後台管理
@@ -463,7 +460,7 @@
       </div>
 
       <div class="mt-6 pt-5 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-        <span>© <span id="yearSpan"></span> Mr. Yu Lab · 宣道會陳朱素華紀念中學 (CASWCMC)</span>
+        <span>© <span id="yearSpan"></span> Mr. Yu Prep Room · 宣道會陳朱素華紀念中學 (CASWCMC)</span>
         <span id="footerLastSyncNote">Initializing Firebase real-time sync...</span>
       </div>
     </div>
@@ -503,14 +500,54 @@
           <span data-i18n="copyUrl">Copy Live URL</span>
         </button>
         <a id="modalLaunchLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white hover:opacity-90 shadow-md shadow-cyan-500/20 transition-opacity">
-          <span data-i18n="launchTool">Launch Tool</span> ↗
+          <span data-i18n="launchTool">Open Tool</span> ↗
         </a>
       </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- SECURE FIREBASE AUTH ADMIN MODAL (LOGIN + 4-TAB SUITE)    -->
+  <!-- CLOUD DIAGNOSTICS MODAL (PUBLIC STATUS VIEW)              -->
+  <!-- ========================================================= -->
+  <div id="diagModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div onclick="closeDiagnosticsModal()" class="absolute inset-0"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-slate-900 text-white border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span>☁️</span>
+          <h3 class="text-sm font-extrabold" data-i18n="diagTitle">Firebase Cloud Sync Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeDiagnosticsModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Status</div>
+            <div id="diagStatusVal" class="font-extrabold mt-0.5 text-slate-900 dark:text-white">—</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
+            <div class="text-[10px] font-bold uppercase text-slate-400">DB Path</div>
+            <div class="font-mono font-bold mt-0.5 text-cyan-600 dark:text-cyan-400 truncate">lessons/mr_yu_portfolio_site</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Active Region URL</div>
+          <div id="diagRegionVal" class="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-0.5 break-all">—</div>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 mb-1.5">Region Probe Log</div>
+          <div id="diagProbeLog" class="space-y-1.5 font-mono text-[11px] max-h-44 overflow-y-auto"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="reprobeFirebase()" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 hover:bg-cyan-400" data-i18n="reprobeBtn">🔄 Re-Probe Connection</button>
+          <button type="button" onclick="closeDiagnosticsModal()" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PRIVATE ADMIN MODAL (FIRST-TIME SETUP / LOGIN / 4-TABS)   -->
   <!-- ========================================================= -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md" role="dialog" aria-modal="true">
     <div onclick="closeAdminModal()" class="absolute inset-0"></div>
@@ -520,106 +557,105 @@
         <div class="flex items-center gap-3 min-w-0">
           <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-white font-extrabold flex items-center justify-center shrink-0">🔐</span>
           <div class="min-w-0">
-            <h3 class="text-sm sm:text-base font-extrabold truncate" data-i18n="adminHeaderTitle">Mr. Yu Admin Backend · 網站安全雲端後台</h3>
-            <p class="text-[11px] text-cyan-300 truncate">宣道會陳朱素華紀念中學 · Firebase Auth + Realtime Cloud Sync</p>
+            <h3 class="text-sm sm:text-base font-extrabold truncate" data-i18n="adminHeaderTitle">Mr. Yu Admin Backend · 雲端安全管理後台</h3>
+            <p class="text-[11px] text-cyan-300 truncate">宣道會陳朱素華紀念中學 · Salted SHA-256 Cloud Password + Realtime Sync</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Signed-in user email pill & Sign Out button (hidden when signed out) -->
-          <div id="adminHeaderAuthControls" class="hidden items-center gap-2">
-            <span id="adminHeaderEmail" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono"></span>
-            <button type="button" onclick="handleSignOut()" class="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors" data-i18n="signOutBtn">Sign Out</button>
+          <div id="adminHeaderLockControls" class="hidden items-center gap-2">
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">🔓 Unlocked</span>
+            <button type="button" onclick="handleAdminLogout()" class="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors" data-i18n="lockBtn">Lock / Logout</button>
           </div>
           <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close Admin">✕</button>
         </div>
       </div>
 
       <!-- ======================================================= -->
-      <!-- VIEW A: SIGNED-OUT LOGIN SCREEN                         -->
+      <!-- VIEW A1: FIRST-TIME ADMIN PASSWORD SETUP                -->
       <!-- ======================================================= -->
-      <div id="adminLoginView" class="flex-1 overflow-y-auto p-5 sm:p-8">
-        <div class="max-w-lg mx-auto space-y-6">
+      <div id="adminSetupView" class="hidden flex-1 overflow-y-auto p-5 sm:p-8">
+        <div class="max-w-lg mx-auto space-y-5">
           <div class="text-center">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 flex items-center justify-center text-2xl mb-3">🛡️</div>
-            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="loginHeading">Admin Sign In (Firebase Auth)</h4>
-            <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="loginSub">Sign in with your authorized Firebase Email &amp; Password to manage tools, scan GitHub, and publish live updates.</p>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl mb-3">🛡️</div>
+            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="setupHeading">First-Time Admin Setup / 首次設定管理員密碼</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="setupSub">No password is stored in GitHub. Create your private Admin password below—it will be salted &amp; hashed with SHA-256 and saved securely to Firebase Cloud.</p>
           </div>
 
-          <!-- Status / Error Alert Box -->
+          <div id="setupAlertBox" class="hidden rounded-2xl p-3.5 text-xs font-bold border"></div>
+
+          <form id="firstTimeSetupForm" class="space-y-4 rounded-3xl p-5 sm:p-6 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
+            <div>
+              <label for="setupPwdInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="newPwdLabel">Create Admin Password (min 6 chars) *</label>
+              <div class="relative">
+                <input id="setupPwdInput" type="password" required minlength="6" autocomplete="new-password" oninput="updateStrengthMeter(this.value, 'setupStrengthBar', 'setupStrengthText')" placeholder="Enter a strong password..." class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <button type="button" onclick="togglePasswordVisibility('setupPwdInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-sm" aria-label="Toggle visibility">👁️</button>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div id="setupStrengthBar" class="h-full w-0 transition-all duration-200 rounded-full"></div>
+                </div>
+                <span id="setupStrengthText" class="text-[10px] font-bold text-slate-400 w-16 text-right">—</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="setupConfirmInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="confirmPwdLabel">Confirm Password *</label>
+              <div class="relative">
+                <input id="setupConfirmInput" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter password..." class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <button type="button" onclick="togglePasswordVisibility('setupConfirmInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-sm" aria-label="Toggle visibility">👁️</button>
+              </div>
+            </div>
+
+            <button type="submit" id="setupSubmitBtn" class="w-full min-h-[44px] px-6 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-90 shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="setupSpinner" class="hidden w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin"></span>
+              <span data-i18n="setupSubmitLabel">🔐 Save Password to Cloud &amp; Unlock</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW A2: ADMIN LOGIN GATE                               -->
+      <!-- ======================================================= -->
+      <div id="adminLoginView" class="hidden flex-1 overflow-y-auto p-5 sm:p-8">
+        <div class="max-w-lg mx-auto space-y-5">
+          <div class="text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 flex items-center justify-center text-2xl mb-3">🔒</div>
+            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="loginHeading">Admin Login / 管理員登入</h4>
+            <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="loginSub">Enter your cloud-synced Admin password to manage tools, scan GitHub, and publish live updates.</p>
+          </div>
+
           <div id="loginAlertBox" class="hidden rounded-2xl p-3.5 text-xs font-bold border"></div>
 
-          <!-- Email & Password Form -->
-          <form id="firebaseLoginForm" class="space-y-4 rounded-3xl p-5 sm:p-6 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
+          <form id="adminLoginForm" class="space-y-4 rounded-3xl p-5 sm:p-6 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800">
             <div>
-              <label for="loginEmailInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="emailLabel">Admin Email / 管理員電郵</label>
-              <input id="loginEmailInput" type="email" required autocomplete="email" placeholder="mr.yu@caswcmc.edu.hk" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-            </div>
-
-            <div>
-              <label for="loginPwdInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="passwordLabel">Password / 密碼</label>
+              <label for="loginPwdInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="passwordLabel">Admin Password / 管理員密碼</label>
               <div class="relative">
                 <input id="loginPwdInput" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-                <button type="button" onclick="togglePasswordVisibility('loginPwdInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-sm" aria-label="Toggle password visibility">👁️</button>
+                <button type="button" onclick="togglePasswordVisibility('loginPwdInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-sm" aria-label="Toggle visibility">👁️</button>
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-              <button type="button" id="forgotPwdBtn" onclick="handleSendResetEmailFromLogin()" class="text-left text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline py-1" data-i18n="forgotPwdBtn">
-                Forgot Password? Send Reset Email
-              </button>
-              <button type="submit" id="loginSubmitBtn" class="min-h-[44px] px-6 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white hover:opacity-90 shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
-                <span id="loginSpinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                <span id="loginBtnLabel" data-i18n="signInBtn">Sign In to Admin</span>
-              </button>
-            </div>
+            <button type="submit" id="loginSubmitBtn" class="w-full min-h-[44px] px-6 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white hover:opacity-90 shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="loginSpinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+              <span data-i18n="unlockBtn">🔓 Unlock Admin Backend</span>
+            </button>
           </form>
 
-          <!-- Expandable First-Time Firebase Setup Guide (3 Steps) -->
-          <details class="group rounded-2xl bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <summary class="cursor-pointer px-4 py-3.5 flex items-center justify-between text-xs font-extrabold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 select-none">
-              <span class="flex items-center gap-2">
-                <span>🧭</span>
-                <span data-i18n="setupGuideTitle">First-Time Firebase Setup Guide (3 Steps)</span>
-              </span>
-              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          <!-- Collapsible Forgot Password Tip -->
+          <details class="rounded-2xl bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 select-none" data-i18n="forgotTipTitle">
+              ❓ Forgot Password? How to Reset
             </summary>
-            <div class="px-4 pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-3 text-xs text-slate-600 dark:text-slate-300">
-              <div class="flex gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">1</span>
-                <p data-i18n="setupStep1">Open Firebase Console (<code class="font-mono text-cyan-600 dark:text-cyan-400">sci-interactive-data</code>) → <strong>Authentication</strong> → <strong>Sign-in method</strong> → Enable <strong>Email/Password</strong>.</p>
-              </div>
-              <div class="flex gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">2</span>
-                <p data-i18n="setupStep2">Go to <strong>Authentication</strong> → <strong>Users</strong> → Click <strong>Add user</strong> and enter Mr. Yu's admin email and initial password.</p>
-              </div>
-              <div class="flex gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">3</span>
-                <div class="flex-1 space-y-2 min-w-0">
-                  <p data-i18n="setupStep3">Go to <strong>Realtime Database</strong> → <strong>Rules</strong>, paste the JSON below, and click <strong>Publish</strong> (keeps <code class="font-mono">/lessons</code> working for students while locking <code class="font-mono">/portfolio_mr_yu</code> to signed-in Admin):</p>
-                  <div class="relative">
-                    <pre class="p-3 rounded-xl bg-slate-900 text-cyan-300 font-mono text-[11px] overflow-x-auto">{
-  "rules": {
-    "lessons": {
-      ".read": true,
-      ".write": true
-    },
-    "portfolio_mr_yu": {
-      ".read": true,
-      ".write": "auth != null"
-    }
-  }
-}</pre>
-                    <button type="button" onclick="copyFirebaseRules()" class="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400" data-i18n="copyRulesBtn">📋 Copy Rules JSON</button>
-                  </div>
-                </div>
-              </div>
+            <div class="px-4 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="forgotTipBody">
+              Open Firebase Console (<code>sci-interactive-data</code>) → <strong>Realtime Database</strong> → delete the node <code>lessons/mr_yu_portfolio_site/auth</code>. Then refresh this page and click Admin to set a brand-new password.
             </div>
           </details>
         </div>
       </div>
 
       <!-- ======================================================= -->
-      <!-- VIEW B: SIGNED-IN 4-TAB ADMIN DASHBOARD                 -->
+      <!-- VIEW B: UNLOCKED 4-TAB ADMIN DASHBOARD                  -->
       <!-- ======================================================= -->
       <div id="adminDashboardView" class="hidden flex-1 flex-col overflow-hidden">
         <!-- Live Cloud Sync Status Strip -->
@@ -634,25 +670,19 @@
           </div>
         </div>
 
-        <!-- Warning Banner (Shown when rules pending or write error) -->
-        <div id="adminWarningBanner" class="hidden px-5 py-2.5 bg-amber-500/15 border-b border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <span id="adminWarningText" class="font-bold"></span>
-          <button type="button" onclick="switchAdminTab('cloud')" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold hover:bg-amber-400" data-i18n="openRulesTabBtn">Open Rules &amp; Sync Tab</button>
-        </div>
-
         <!-- 4 Admin Tabs -->
         <div class="px-5 pt-3 bg-slate-50 dark:bg-[#070d19] border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5 shrink-0">
           <button type="button" data-admin-tab="github" onclick="switchAdminTab('github')" class="admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 transition-colors" data-i18n="tab1Label">
-            1. GitHub (@ylk2017)
+            1. GitHub Scanner (@ylk2017)
           </button>
           <button type="button" data-admin-tab="manage" onclick="switchAdminTab('manage')" class="admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 transition-colors" data-i18n="tab2Label">
             2. Manage &amp; Sort Tools
           </button>
-          <button type="button" data-admin-tab="account" onclick="switchAdminTab('account')" class="admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 transition-colors" data-i18n="tab3Label">
-            3. Account &amp; Password
+          <button type="button" data-admin-tab="security" onclick="switchAdminTab('security')" class="admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 transition-colors" data-i18n="tab3Label">
+            3. Quick Cloud Password Change
           </button>
           <button type="button" data-admin-tab="cloud" onclick="switchAdminTab('cloud')" class="admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 transition-colors" data-i18n="tab4Label">
-            4. Cloud Sync, Rules &amp; Backup
+            4. Cloud Sync &amp; Backup
           </button>
         </div>
 
@@ -757,56 +787,45 @@
               </form>
             </div>
 
-            <!-- Grouped Tools Management List -->
             <div id="adminManageList" class="space-y-5"></div>
           </div>
 
-          <!-- ================= TAB 3: ACCOUNT & PASSWORD (帳號與密碼) ================= -->
-          <div id="adminTabAccount" class="hidden space-y-5 max-w-2xl">
-            <!-- Signed-In Account Card -->
+          <!-- ================= TAB 3: QUICK CLOUD PASSWORD CHANGE ================= -->
+          <div id="adminTabSecurity" class="hidden space-y-5 max-w-2xl">
+            <!-- Security Status Badge Card -->
             <div class="rounded-2xl p-5 bg-slate-50 dark:bg-[#070d19] border border-emerald-500/30 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">👤</span>
+                  <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">🛡️</span>
                   <div>
-                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="acctCardTitle">Signed-In Admin Account</h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="acctCardSub">Authenticated via Firebase Authentication</p>
+                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="secBadgeTitle">Zero Plain-Text Password in GitHub</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="secBadgeSub">Salted SHA-256 hash stored only in Firebase Cloud (lessons/mr_yu_portfolio_site/auth)</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">🟢 Authenticated</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">🟢 Salted SHA-256</span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
-                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <div class="text-[10px] font-bold uppercase text-slate-400" data-i18n="acctEmailLabel">Email</div>
-                  <div id="acctEmailVal" class="font-mono font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">—</div>
-                </div>
-                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Firebase UID</div>
-                  <div id="acctUidVal" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 truncate">—</div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap gap-2.5 pt-1">
-                <button type="button" onclick="handleSendResetEmailFromAccount()" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-colors" data-i18n="acctResetEmailBtn">
-                  📧 Send Password Reset Email
-                </button>
-                <button type="button" onclick="handleSignOut()" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors" data-i18n="signOutBtn">
-                  Sign Out
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
+                <span class="text-slate-500 dark:text-slate-400">
+                  <span data-i18n="lastPwdUpdate">Last Password Updated:</span>
+                  <strong id="authLastUpdatedVal" class="font-mono text-slate-800 dark:text-slate-200 ml-1">—</strong>
+                </span>
+                <button type="button" onclick="handleAdminLogout()" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors" data-i18n="lockBtn">
+                  🔒 Lock / Logout
                 </button>
               </div>
             </div>
 
-            <!-- Change Admin Password Form (Re-auth + updatePassword) -->
+            <!-- Change Admin Password Form -->
             <div class="rounded-2xl p-5 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 space-y-4">
               <div>
-                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="changePwdTitle">Change Admin Password</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="changePwdSub">Securely re-authenticates your current password before updating your Firebase Auth password immediately across all devices.</p>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="changePwdTitle">Quick Cloud Password Change</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="changePwdSub">Generates a brand-new random salt + SHA-256 hash and syncs immediately across all your devices without editing GitHub.</p>
               </div>
 
               <div id="changePwdAlert" class="hidden rounded-xl p-3 text-xs font-bold border"></div>
 
-              <form id="changePasswordForm" class="space-y-3">
+              <form id="changePasswordForm" class="space-y-3.5">
                 <div>
                   <label for="currentPwdInput" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1" data-i18n="currPwdLabel">Current Password *</label>
                   <div class="relative">
@@ -814,12 +833,19 @@
                     <button type="button" onclick="togglePasswordVisibility('currentPwdInput', this)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs">👁️</button>
                   </div>
                 </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="newPwdInput" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1" data-i18n="newPwdLabel">New Password (min 6 chars) *</label>
                     <div class="relative">
-                      <input id="newPwdInput" type="password" required minlength="6" autocomplete="new-password" class="w-full min-h-[42px] pl-3.5 pr-11 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+                      <input id="newPwdInput" type="password" required minlength="6" autocomplete="new-password" oninput="updateStrengthMeter(this.value, 'changeStrengthBar', 'changeStrengthText')" class="w-full min-h-[42px] pl-3.5 pr-11 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
                       <button type="button" onclick="togglePasswordVisibility('newPwdInput', this)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs">👁️</button>
+                    </div>
+                    <div class="mt-1.5 flex items-center gap-2">
+                      <div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="changeStrengthBar" class="h-full w-0 transition-all duration-200 rounded-full"></div>
+                      </div>
+                      <span id="changeStrengthText" class="text-[10px] font-bold text-slate-400 w-14 text-right">—</span>
                     </div>
                   </div>
                   <div>
@@ -834,30 +860,25 @@
                 <div class="pt-1 flex justify-end">
                   <button type="submit" id="changePwdSubmitBtn" class="min-h-[42px] px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white hover:opacity-90 shadow-md flex items-center gap-2 disabled:opacity-60">
                     <span id="changePwdSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                    <span data-i18n="updatePwdBtn">🔑 Update Admin Password</span>
+                    <span data-i18n="updatePwdBtn">🔑 Update Cloud Password</span>
                   </button>
                 </div>
               </form>
             </div>
           </div>
 
-          <!-- ================= TAB 4: CLOUD SYNC, RULES & BACKUP ================= -->
+          <!-- ================= TAB 4: CLOUD SYNC & BACKUP ================= -->
           <div id="adminTabCloud" class="hidden space-y-5">
-            <!-- Live Firebase Status Card -->
             <div class="rounded-2xl p-5 bg-slate-50 dark:bg-[#070d19] border border-cyan-500/30 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="cloudCardTitle">Firebase Cloud Sync &amp; Region Diagnostics</h4>
-                  <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="cloudCardSub">Dedicated path <code class="font-mono text-cyan-600 dark:text-cyan-400">portfolio_mr_yu</code> — separate from student <code class="font-mono">/lessons</code>.</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Path: <code class="font-mono text-cyan-600 dark:text-cyan-400">lessons/mr_yu_portfolio_site</code></p>
                 </div>
                 <span id="tab4CloudPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Checking...</span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Auth State</div>
-                  <div id="tab4AuthState" class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">—</div>
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <div class="text-[10px] font-bold uppercase text-slate-400">Active Region URL</div>
                   <div id="tab4RegionUrl" class="font-mono text-[11px] text-slate-700 dark:text-slate-300 truncate mt-0.5">—</div>
@@ -866,13 +887,8 @@
                   <div class="text-[10px] font-bold uppercase text-slate-400">Last Cloud Sync</div>
                   <div id="tab4LastSync" class="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-0.5">—</div>
                 </div>
-                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Updated By</div>
-                  <div id="tab4UpdatedBy" class="font-mono text-[11px] text-slate-700 dark:text-slate-300 truncate mt-0.5">—</div>
-                </div>
               </div>
 
-              <!-- Probe Log -->
               <div class="space-y-1.5">
                 <div class="text-[11px] font-bold text-slate-500">Region Probe Log</div>
                 <div id="tab4ProbeLog" class="space-y-1.5 font-mono text-[11px]"></div>
@@ -888,37 +904,12 @@
               </div>
             </div>
 
-            <!-- Copy-Ready Firebase Realtime Database Rules JSON -->
-            <div class="rounded-2xl p-5 bg-slate-50 dark:bg-[#070d19] border border-indigo-500/30 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="rulesCardTitle">Copy-Ready Firebase Realtime Database Rules</h4>
-                  <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="rulesCardSub">Keeps student classroom apps under <code class="font-mono">/lessons</code> working while protecting <code class="font-mono">/portfolio_mr_yu</code> with Firebase Auth.</p>
-                </div>
-                <button type="button" onclick="copyFirebaseRules()" class="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white hover:bg-indigo-500 shadow-sm" data-i18n="copyRulesBtn">
-                  📋 Copy Rules JSON
-                </button>
-              </div>
-              <pre id="firebaseRulesPre" class="p-3.5 rounded-xl bg-slate-900 text-cyan-300 font-mono text-xs overflow-x-auto">{
-  "rules": {
-    "lessons": {
-      ".read": true,
-      ".write": true
-    },
-    "portfolio_mr_yu": {
-      ".read": true,
-      ".write": "auth != null"
-    }
-  }
-}</pre>
-            </div>
-
             <!-- Backups & Standalone Export (3 Cards) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="rounded-2xl p-4 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
                 <div>
-                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white" data-i18n="backupDownTitle">Download JSON Backup</h4>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="backupDownDesc">Save a local `.json` snapshot of your curated tool catalog.</p>
+                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white" data-i18n="backupDownTitle">Export JSON Backup</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="backupDownDesc">Save a local .json snapshot of your curated tool catalog.</p>
                 </div>
                 <button type="button" onclick="downloadJsonBackup()" class="min-h-[40px] w-full py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90">
                   ⬇️ Download JSON
@@ -928,7 +919,7 @@
               <div class="rounded-2xl p-4 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
                 <div>
                   <h4 class="text-xs font-extrabold text-slate-900 dark:text-white" data-i18n="backupUpTitle">Import JSON Backup</h4>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="backupUpDesc">Restore a `.json` backup and sync directly to Firebase Cloud.</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="backupUpDesc">Restore a .json backup and sync directly to Firebase Cloud.</p>
                 </div>
                 <label class="min-h-[40px] w-full py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-colors flex items-center justify-center cursor-pointer">
                   ⬆️ Import JSON
@@ -939,7 +930,7 @@
               <div class="rounded-2xl p-4 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
                 <div>
                   <h4 class="text-xs font-extrabold text-slate-900 dark:text-white" data-i18n="exportHtmlTitle">Export Standalone index.html</h4>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="exportHtmlDesc">Embeds your current catalog as the built-in default in a single HTML file.</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" data-i18n="exportHtmlDesc">Bakes current tools into a fresh HTML file (still zero passwords inside).</p>
                 </div>
                 <button type="button" onclick="downloadStandaloneHtml()" class="min-h-[40px] w-full py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500">
                   ⬇️ Download index.html
@@ -951,7 +942,7 @@
             <div class="rounded-2xl p-4 bg-rose-500/5 border border-rose-500/30 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h4 class="text-xs font-extrabold text-rose-600 dark:text-rose-400" data-i18n="resetCloudTitle">Reset Cloud to Default 15 Tools</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="resetCloudDesc">Restores the original 15 curated tools and overwrites `portfolio_mr_yu/tools`.</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="resetCloudDesc">Restores the original 15 curated tools and overwrites Firebase Cloud.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button id="resetStep1Btn" type="button" onclick="armResetCloud()" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors" data-i18n="resetStep1">
@@ -978,7 +969,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC: FIREBASE AUTH + REALTIME CLOUD SYNC    -->
+  <!-- APPLICATION LOGIC: SALTED SHA-256 + FIREBASE CLOUD SYNC   -->
   <!-- ========================================================= -->
   <script>
     // =========================================================
@@ -1000,11 +991,11 @@
       "https://sci-interactive-data-default-rtdb.europe-west1.firebasedatabase.app"
     ];
 
-    const PORTFOLIO_ROOT = "portfolio_mr_yu";
-    const PORTFOLIO_TOOLS_PATH = "portfolio_mr_yu/tools";
-    const PORTFOLIO_META_PATH = "portfolio_mr_yu/meta";
+    const PORTFOLIO_DB_PATH = "lessons/mr_yu_portfolio_site";
     const GITHUB_DEFAULT_USER = "ylk2017";
-    const LOCAL_CACHE_KEY = "mr_yu_portfolio_cache_v2";
+    const LOCAL_TOOLS_CACHE_KEY = "mr_yu_portfolio_tools_v3";
+    const LOCAL_AUTH_CACHE_KEY = "mr_yu_portfolio_auth_v3";
+    const ADMIN_SESSION_KEY = "mr_yu_admin_unlocked_v3";
 
     // =========================================================
     // 2. EXACT 15 DEFAULT CURATED TOOLS (EMBEDDED MARKER BLOCK)
@@ -1017,7 +1008,7 @@
         category: "physics",
         icon: "eye",
         url: "https://eye-simulation.vercel.app",
-        titleEn: "Short sight / Long sight simulation",
+        titleEn: "Short Sight / Long Sight Simulation",
         titleZh: "近視與遠視光學模擬",
         descEn: "Interactive ray-optics simulator demonstrating myopia, hypermetropia, eye lens focusing, and corrective concave/convex spectacles.",
         descZh: "互動光線追蹤模擬，直觀展示近視、遠視成因、晶狀體聚焦變化及凹凸透鏡矯正原理。",
@@ -1028,8 +1019,8 @@
         category: "physics",
         icon: "pressure",
         url: "https://pressurelawsims.vercel.app/",
-        titleEn: "Pressure law simulation",
-        titleZh: "壓強定律互動模擬",
+        titleEn: "Pressure Law Simulation",
+        titleZh: "氣體壓強定律模擬",
         descEn: "Explore the relationship between gas pressure and Kelvin temperature at constant volume with live P–T graphs and particle collisions.",
         descZh: "在定容條件下探究氣體壓強與開氏溫度的關係，內置即時 P–T 圖像及粒子碰撞動態演示。",
         tags: ["Simulation", "HKDSE", "Interactive", "Gas Laws"]
@@ -1039,7 +1030,7 @@
         category: "physics",
         icon: "electro",
         url: "https://ylk2017.github.io/electrostatics_sim/",
-        titleEn: "Interactive html on electrostatics investigation (finding neutral)",
+        titleEn: "Interactive HTML on Electrostatics Investigation (Finding Neutral)",
         titleZh: "靜電探究互動實驗（尋找中性物體）",
         descEn: "Virtual electrostatics lab where students test attraction and repulsion between charged rods and unknown strips to identify the neutral object.",
         descZh: "虛擬靜電探究實驗室，讓學生透過吸引與排斥測試，推理並找出帶正電、負電及中性的物體。",
@@ -1050,8 +1041,8 @@
         category: "physics",
         icon: "rutherford",
         url: "https://ylk2017.github.io/rutherfold/",
-        titleEn: "Rutherford simulation",
-        titleZh: "盧瑟福 α 粒子散射模擬",
+        titleEn: "Rutherford Simulation",
+        titleZh: "盧瑟福散射實驗模擬",
         descEn: "Visualize alpha-particle scattering through gold foil to understand the discovery of the tiny, dense, positively charged atomic nucleus.",
         descZh: "重現 α 粒子轟擊金箔散射實驗，幫助學生理解原子核體積極小、帶正電且質量集中的結構。",
         tags: ["Simulation", "HKDSE", "Atomic Physics"]
@@ -1061,7 +1052,7 @@
         category: "physics",
         icon: "kinetic",
         url: "https://ylk2017.github.io/kinetic_theory_model/",
-        titleEn: "Kinetic theory on gas simulation",
+        titleEn: "Kinetic Theory on Gas Simulation",
         titleZh: "氣體分子運動論模擬",
         descEn: "Microscopic 2D particle chamber linking molecular speed, wall collisions, temperature, and macroscopic gas pressure.",
         descZh: "微觀粒子容器模擬，將分子速率、器壁碰撞頻率與溫度及宏觀氣體壓強緊密連結。",
@@ -1072,8 +1063,8 @@
         category: "physics",
         icon: "gas_exchange",
         url: "https://ylk2017.github.io/gas-exchange-challenge/",
-        titleEn: "Gas exchange challenge",
-        titleZh: "氣體交換挑戰賽",
+        titleEn: "Gas Exchange Challenge",
+        titleZh: "氣體交換互動挑戰",
         descEn: "Gamified physics & science challenge testing mastery of gas behaviour, diffusion, and pressure-volume concepts.",
         descZh: "遊戲化氣體概念挑戰，鞏固學生對氣體分子行為、擴散及壓強體積關係的理解。",
         tags: ["Challenge", "Interactive", "Gas"]
@@ -1083,7 +1074,7 @@
         category: "physics",
         icon: "moment",
         url: "https://ylk2017.github.io/simulation-of-moment/",
-        titleEn: "Challenge for moment equilibrium",
+        titleEn: "Challenge for Moment Equilibrium",
         titleZh: "力矩平衡互動挑戰",
         descEn: "Interactive seesaw and lever balance challenges for mastering clockwise vs anticlockwise moments and static equilibrium.",
         descZh: "互動槓桿與力矩平衡挑戰，透過實時計算順時針與逆時針力矩，掌握靜力平衡法則。",
@@ -1094,8 +1085,8 @@
         category: "physics",
         icon: "projectile",
         url: "https://projectile-simulation-mu.vercel.app",
-        titleEn: "Projectile motion challenge",
-        titleZh: "拋體運動挑戰模擬",
+        titleEn: "Projectile Motion Challenge",
+        titleZh: "拋體運動互動挑戰",
         descEn: "Adjust launch angle and initial velocity to hit targets while analyzing horizontal and vertical velocity components in real time.",
         descZh: "調校發射角度與初速度命中目標，同步分析水平與鉛垂分速度及拋物線軌跡。",
         tags: ["Challenge", "Simulation", "HKDSE", "Mechanics"]
@@ -1107,8 +1098,8 @@
         category: "is",
         icon: "dissolving",
         url: "https://ylk2017.github.io/dissolving-investigation/",
-        titleEn: "Interactive html (with AI) on dissolving",
-        titleZh: "AI 輔助溶解速率探究實驗",
+        titleEn: "Interactive HTML (with AI) on Dissolving",
+        titleZh: "溶解探究互動實驗（附 AI 導師）",
         descEn: "Fair-test inquiry lab investigating how temperature, stirring, and particle size affect dissolving rate—powered by an AI Socratic tutor.",
         descZh: "結合 AI 蘇格拉底式導師的公平測試探究實驗，研究溫度、攪拌及顆粒大小對溶解速率的影響。",
         tags: ["AI", "Interactive", "Simulation", "Junior Science"]
@@ -1118,8 +1109,8 @@
         category: "is",
         icon: "acid",
         url: "https://ylk2017.github.io/acid-alklai-interactive_ESR/",
-        titleEn: "Interactive acid-alkali html",
-        titleZh: "酸鹼指示劑互動實驗 (ESR)",
+        titleEn: "Interactive Acid-Alkali HTML",
+        titleZh: "酸鹼探究互動實驗",
         descEn: "Interactive laboratory for testing acids and alkalis with litmus, universal indicator, and pH scale observations.",
         descZh: "互動酸鹼測試實驗，支援石蕊試紙、通用指示劑變色觀察及 pH 值記錄。",
         tags: ["Interactive", "Junior Science", "Chemistry"]
@@ -1129,8 +1120,8 @@
         category: "is",
         icon: "photo",
         url: "https://ylk2017.github.io/rate_of_photosynthesis/",
-        titleEn: "Rate of photosynthesis simulation",
-        titleZh: "光合作用速率虛擬實驗",
+        titleEn: "Rate of Photosynthesis Simulation",
+        titleZh: "光合作用速率模擬",
         descEn: "Virtual aquatic-plant bubble counter to explore limiting factors including light intensity, CO₂ concentration, and temperature.",
         descZh: "虛擬水生植物氣泡計數實驗，探究光照強度、二氧化碳濃度及溫度對光合作用速率的影響。",
         tags: ["Simulation", "Interactive", "Biology"]
@@ -1142,8 +1133,8 @@
         category: "classroom",
         icon: "marks",
         url: "https://ylk2017.github.io/Sci-class-marks/",
-        titleEn: "Science lesson group marks & reward",
-        titleZh: "科學堂分組計分及獎勵系統",
+        titleEn: "Science Lesson Group Marks & Reward",
+        titleZh: "科學課分組計分與獎勵系統",
         descEn: "Live classroom scoreboard for awarding group points, tracking lab participation, and motivating collaborative science teams.",
         descZh: "即時課堂分組計分板，方便老師記錄實驗表現、派發獎勵分數並提升小組協作氣氛。",
         tags: ["Interactive", "Classroom", "Gamification"]
@@ -1153,7 +1144,7 @@
         category: "classroom",
         icon: "report",
         url: "https://swcstudentreport.vercel.app",
-        titleEn: "EClass record to clear report",
+        titleEn: "eClass Record to Clear Report",
         titleZh: "eClass 紀錄轉清晰學生報告",
         descEn: "Streamlined teacher utility that converts raw eClass assessment records into clean, parent-friendly student progress reports.",
         descZh: "一鍵將 eClass 原始成績與課堂紀錄轉換為清晰、美觀且易於閱讀的學生進度報告。",
@@ -1166,8 +1157,8 @@
         category: "km",
         icon: "radar",
         url: "https://science-dashboard-ten.vercel.app",
-        titleEn: "Score of 4 science ability for science student",
-        titleZh: "初中科學四大能力分析儀表板",
+        titleEn: "Score of 4 Science Ability for Science Student",
+        titleZh: "科學科四大能力表現儀表板",
         descEn: "Data-driven dashboard visualizing each student's mastery across four core scientific abilities for targeted feedback.",
         descZh: "數據化分析平台，以視覺化圖表呈現學生在四大科學核心能力的強弱項，支援因材施教。",
         tags: ["Dashboard", "Analytics", "Junior Science"]
@@ -1177,8 +1168,8 @@
         category: "km",
         icon: "books",
         url: "https://ylk2017.github.io/SWC_HKDSE_Physics_Profille/",
-        titleEn: "HKDSE five books ability",
-        titleZh: "HKDSE 物理五冊能力檔案系統",
+        titleEn: "HKDSE Five Books Ability",
+        titleZh: "HKDSE 物理五冊能力分析檔案",
         descEn: "Comprehensive HKDSE Physics competency tracker mapping student performance across all five core books.",
         descZh: "全面的 HKDSE 物理科能力追蹤系統，清晰呈現學生在五冊必修課程的學習表現與溫習重點。",
         tags: ["Dashboard", "HKDSE", "Analytics"]
@@ -1192,35 +1183,16 @@
     const CATEGORY_ORDER = ["physics", "is", "classroom", "km"];
 
     const CATEGORY_META = {
-      physics: {
-        icon: "⚛️",
-        en: "Physics",
-        zh: "物理科",
-        accentBg: "bg-cyan-500/10 dark:bg-cyan-400/15 border-cyan-500/30"
-      },
-      is: {
-        icon: "🧪",
-        en: "Integrated Science",
-        zh: "綜合科學科",
-        accentBg: "bg-emerald-500/10 dark:bg-emerald-400/15 border-emerald-500/30"
-      },
-      classroom: {
-        icon: "🏅",
-        en: "Classroom Management",
-        zh: "課堂管理",
-        accentBg: "bg-amber-500/10 dark:bg-amber-400/15 border-amber-500/30"
-      },
-      km: {
-        icon: "📊",
-        en: "Knowledge Management Website",
-        zh: "知識管理網站",
-        accentBg: "bg-indigo-500/10 dark:bg-indigo-400/15 border-indigo-500/30"
-      }
+      physics: { icon: "⚛️", en: "Physics", zh: "物理科", accentBg: "bg-cyan-500/10 dark:bg-cyan-400/15 border-cyan-500/30" },
+      is: { icon: "🧪", en: "Integrated Science", zh: "綜合科學科", accentBg: "bg-emerald-500/10 dark:bg-emerald-400/15 border-emerald-500/30" },
+      classroom: { icon: "🏅", en: "Classroom Management", zh: "課堂管理", accentBg: "bg-amber-500/10 dark:bg-amber-400/15 border-amber-500/30" },
+      km: { icon: "📊", en: "Knowledge Management Website", zh: "知識管理網站", accentBg: "bg-indigo-500/10 dark:bg-indigo-400/15 border-indigo-500/30" }
     };
 
     const I18N = {
       en: {
-        brandSub: "余老師數理互動教學室 · Christian Alliance SW Chan Memorial College",
+        brandTitle: "Mr. Yu Prep Room",
+        brandSub: "余老師數理互動教學室 · 宣道會陳朱素華紀念中學",
         navAbout: "01 About Mr. Yu",
         navVault: "02 Teaching Tools",
         adminBtn: "Admin",
@@ -1239,14 +1211,15 @@
         qcClassDesc: "Group marks & rewards, eClass clear report generator",
         qcKmTitle: "Knowledge Management",
         qcKmDesc: "4 Science Abilities dashboard & HKDSE 5 Books Profile",
-        metric1: "Curated Interactive Tools",
-        metric2: "HKedCity Innovative Teacher",
-        metric3: "Bilingual & iPad-Ready",
-        metric4: "Classroom-Tested at CASWCMC",
+        metric1: "Interactive Tools",
+        metric2: "Core Categories",
+        metric3: "Real-Time Cloud Sync",
+        metric4: "Bilingual & iPad Ready",
         sec1Title: "About Mr. Yu & Professional Qualifications",
         sec1Sub: "關於余老師與專業資歷 · 宣道會陳朱素華紀念中學 (Christian Alliance SW Chan Memorial College)",
         profileName: "Mr. Yu (余老師)",
         profileRole: "Physics & Integrated Science Panel Head",
+        profileForms: "F.1–F.3 Science & F.4–F.6 HKDSE Physics · CASWCMC",
         awardLabel: "Professional Recognition",
         awardTitle: "HKedCity Innovative Teacher Award 2021 Winner",
         btnExploreShort: "🚀 Explore Tools",
@@ -1256,16 +1229,16 @@
         qual1Desc: "Recognized by Hong Kong Education City (HKedCity) for pioneering innovative, technology-enhanced science pedagogy and student-centered digital classrooms.",
         qual2Tag: "Leadership",
         qual2Title: "Physics & Integrated Science Panel Head",
-        qual2Sub: "物理科及綜合科學科科主任",
+        qual2Sub: "物理科及綜合科學科科主任 · F.1–F.6",
         qual2Desc: "Leading curriculum innovation, inquiry-based laboratory design, and digital assessment analytics at Christian Alliance SW Chan Memorial College.",
-        qual3Tag: "Academic Background",
-        qual3Title: "CUHK Science Alumnus & HKDSE Physics Educator",
-        qual3Sub: "香港中文大學理學院校友 · HKDSE 物理教育者",
-        qual3Desc: "Empowering secondary students through error-tolerant experimentation, visible growth tracking, and deliberate practice across all five HKDSE Physics books.",
-        qual4Tag: "EdTech & AI",
-        qual4Title: "AI-Enhanced Science & Interactive Lab Developer",
-        qual4Sub: "AI 互動科學及物理實驗室開發者",
-        qual4Desc: "Building bespoke HTML5 simulations, AI Socratic inquiry tutors, real-time classroom reward systems, and student ability dashboards.",
+        qual3Tag: "Interactive Labs",
+        qual3Title: "HTML5 Simulations & Firebase Live Classrooms",
+        qual3Sub: "HTML5 互動模擬與即時雲端課堂",
+        qual3Desc: "Empowering students through error-tolerant virtual experiments, real-time classroom data collection, and instant visual feedback on iPads.",
+        qual4Tag: "AI & Analytics",
+        qual4Title: "AI Socratic Inquiry & HKDSE Data Analytics",
+        qual4Sub: "AI 探究導師與 HKDSE 數據分析",
+        qual4Desc: "Combining AI-assisted scientific inquiry tutors with student ability dashboards across Junior Science and all five HKDSE Physics books.",
         sec2Title: "Curated Teaching & Simulation Vault",
         sec2Sub: "精選教學與模擬神器 · 分類整理的數理互動模擬、課堂管理與知識管理平台",
         viewGrouped: "Grouped by Category",
@@ -1278,36 +1251,34 @@
         emptyTitle: "No matching teaching tools found",
         emptyDesc: "Try clearing your search or switching to another category.",
         resetBtn: "Reset All Filters",
-        footerSub: "Mr. Yu (余老師) — Physics & Integrated Science Panel Head · 教城教師獎創新教師獎2021得獎者",
+        footerSub: "Mr. Yu (余老師) — 教城教師獎創新教師獎2021得獎者",
         footerAdminBtn: "🔒 Admin / 後台管理",
         backToTop: "↑ Top",
         copyUrl: "Copy Live URL",
-        launchTool: "Launch Tool",
+        launchTool: "Open Tool",
         detailsBtn: "Details",
         searchPlaceholder: "Search simulations, HKDSE, AI, Interactive, Challenge, Dashboard...",
         cloudLive: "Cloud Live",
         localCache: "Local Cache",
-        rulesPending: "Rules Pending",
+        syncError: "Sync Error",
         syncing: "Syncing...",
+        diagTitle: "Firebase Cloud Sync Diagnostics",
         // Admin UI
-        adminHeaderTitle: "Mr. Yu Admin Backend · Secure Cloud Management",
-        signOutBtn: "Sign Out",
-        loginHeading: "Admin Sign In (Firebase Auth)",
-        loginSub: "Sign in with your authorized Firebase Email & Password to manage tools, scan GitHub, and publish live updates.",
-        emailLabel: "Admin Email",
-        passwordLabel: "Password",
-        forgotPwdBtn: "Forgot Password? Send Reset Email",
-        signInBtn: "Sign In to Admin",
-        setupGuideTitle: "First-Time Firebase Setup Guide (3 Steps)",
-        setupStep1: "Open Firebase Console (sci-interactive-data) → Authentication → Sign-in method → Enable Email/Password.",
-        setupStep2: "Go to Authentication → Users → Click Add user and enter Mr. Yu's admin email and initial password.",
-        setupStep3: "Go to Realtime Database → Rules, paste the JSON below, and click Publish (keeps /lessons open for students while securing /portfolio_mr_yu to signed-in Admin):",
-        copyRulesBtn: "📋 Copy Rules JSON",
-        openRulesTabBtn: "Open Rules & Sync Tab",
-        tab1Label: "1. GitHub (@ylk2017)",
+        adminHeaderTitle: "Mr. Yu Admin Backend · Cloud Management",
+        lockBtn: "Lock / Logout",
+        setupHeading: "First-Time Admin Setup",
+        setupSub: "No password is stored in GitHub. Create your private Admin password below—it will be salted & hashed with SHA-256 and saved securely to Firebase Cloud.",
+        setupSubmitLabel: "🔐 Save Password to Cloud & Unlock",
+        loginHeading: "Admin Login",
+        loginSub: "Enter your cloud-synced Admin password to manage tools, scan GitHub, and publish live updates.",
+        passwordLabel: "Admin Password",
+        unlockBtn: "🔓 Unlock Admin Backend",
+        forgotTipTitle: "❓ Forgot Password? How to Reset",
+        forgotTipBody: "Open Firebase Console (sci-interactive-data) → Realtime Database → delete the node lessons/mr_yu_portfolio_site/auth. Then refresh this page and click Admin to set a brand-new password.",
+        tab1Label: "1. GitHub Scanner (@ylk2017)",
         tab2Label: "2. Manage & Sort Tools",
-        tab3Label: "3. Account & Password",
-        tab4Label: "4. Cloud Sync, Rules & Backup",
+        tab3Label: "3. Quick Cloud Password Change",
+        tab4Label: "4. Cloud Sync & Backup",
         ghUserLabel: "GitHub Username (Private Admin Scan Only)",
         scanGhBtn: "🔍 Scan GitHub Repos Now",
         ghNewOnly: "New Only",
@@ -1322,45 +1293,42 @@
         fieldDescEn: "English Description",
         fieldDescZh: "Chinese Description (中文簡介)",
         fieldTags: "Tags (comma-separated)",
-        acctCardTitle: "Signed-In Admin Account",
-        acctCardSub: "Authenticated via Firebase Authentication",
-        acctEmailLabel: "Email",
-        acctResetEmailBtn: "📧 Send Password Reset Email",
-        changePwdTitle: "Change Admin Password",
-        changePwdSub: "Securely re-authenticates your current password before updating your Firebase Auth password immediately across all devices.",
+        secBadgeTitle: "Zero Plain-Text Password in GitHub",
+        secBadgeSub: "Salted SHA-256 hash stored only in Firebase Cloud (lessons/mr_yu_portfolio_site/auth)",
+        lastPwdUpdate: "Last Password Updated:",
+        changePwdTitle: "Quick Cloud Password Change",
+        changePwdSub: "Generates a brand-new random salt + SHA-256 hash and syncs immediately across all your devices without editing GitHub.",
         currPwdLabel: "Current Password *",
         newPwdLabel: "New Password (min 6 chars) *",
-        confirmPwdLabel: "Confirm New Password *",
-        updatePwdBtn: "🔑 Update Admin Password",
+        confirmPwdLabel: "Confirm Password *",
+        updatePwdBtn: "🔑 Update Cloud Password",
         cloudCardTitle: "Firebase Cloud Sync & Region Diagnostics",
-        cloudCardSub: "Dedicated path portfolio_mr_yu — separate from student /lessons.",
         forcePushBtn: "☁️ Force Push Current List to Cloud",
         reprobeBtn: "🔄 Re-Probe Connection",
-        rulesCardTitle: "Copy-Ready Firebase Realtime Database Rules",
-        rulesCardSub: "Keeps student classroom apps under /lessons working while protecting /portfolio_mr_yu with Firebase Auth.",
-        backupDownTitle: "Download JSON Backup",
+        backupDownTitle: "Export JSON Backup",
         backupDownDesc: "Save a local .json snapshot of your curated tool catalog.",
         backupUpTitle: "Import JSON Backup",
         backupUpDesc: "Restore a .json backup and sync directly to Firebase Cloud.",
         exportHtmlTitle: "Export Standalone index.html",
-        exportHtmlDesc: "Embeds your current catalog as the built-in default in a single HTML file.",
+        exportHtmlDesc: "Bakes current tools into a fresh HTML file (still zero passwords inside).",
         resetCloudTitle: "Reset Cloud to Default 15 Tools",
-        resetCloudDesc: "Restores the original 15 curated tools and overwrites portfolio_mr_yu/tools.",
+        resetCloudDesc: "Restores the original 15 curated tools and overwrites Firebase Cloud.",
         resetStep1: "↩️ Reset to Default 15",
         resetStep2: "⚠️ Click Again to Confirm",
         cancelBtn: "Cancel"
       },
       zh: {
-        brandSub: "余老師數理互動教學室 · 宣道會陳朱素華紀念中學",
+        brandTitle: "余老師數理互動教學室",
+        brandSub: "Mr. Yu Prep Room · 宣道會陳朱素華紀念中學",
         navAbout: "01 關於余老師",
-        navVault: "02 精選教學神器",
+        navVault: "02 精選教學工具",
         adminBtn: "後台管理",
         heroSchoolBadge: "宣道會陳朱素華紀念中學 · Christian Alliance SW Chan Memorial College",
         heroAwardBadge: "教城教師獎創新教師獎2021得獎者",
-        heroTitleMain: "余老師數理互動教學備課室",
+        heroTitleMain: "余老師數理互動教學室",
         heroTitleSub: "Mr. Yu's Science & Physics Digital Prep Room · 物理科及綜合科學科科主任",
         heroSubtitle: "專為宣道會陳朱素華紀念中學學生打造的互動物理及科學模擬實驗、AI 探究學習工具、課堂計分獎勵系統及學習能力數據分析平台。",
-        heroCtaVault: "瀏覽教學神器庫",
+        heroCtaVault: "瀏覽精選教學工具",
         heroCtaAbout: "認識余老師",
         qcPhysicsTitle: "物理科",
         qcPhysicsDesc: "光學透鏡、氣體定律、靜電、原子及力學挑戰",
@@ -1370,14 +1338,15 @@
         qcClassDesc: "分組計分獎勵板及 eClass 清晰報告生成器",
         qcKmTitle: "知識管理網站",
         qcKmDesc: "科學四大能力儀表板及 HKDSE 五冊能力檔案",
-        metric1: "精選互動教學工具",
-        metric2: "教城創新教師獎得主",
-        metric3: "雙語介面支援 iPad",
-        metric4: "宣道會陳朱素華課堂實戰",
+        metric1: "精選互動工具",
+        metric2: "四大教學分類",
+        metric3: "雲端即時同步",
+        metric4: "雙語支援 iPad",
         sec1Title: "關於余老師與專業資歷",
         sec1Sub: "About Mr. Yu & Professional Qualifications · 宣道會陳朱素華紀念中學",
         profileName: "余老師 (Mr. Yu)",
         profileRole: "物理科及綜合科學科科主任",
+        profileForms: "任教中一至中三科學科及中四至中六 HKDSE 物理科",
         awardLabel: "專業教學嘉許",
         awardTitle: "教城教師獎創新教師獎2021得獎者",
         btnExploreShort: "🚀 瀏覽教學工具",
@@ -1387,16 +1356,16 @@
         qual1Desc: "獲香港教育城 (HKedCity) 嘉許，肯定在推動創新數理教學科技及以學生為本的互動電子課堂上的卓越貢獻。",
         qual2Tag: "科組領導",
         qual2Title: "物理科及綜合科學科科主任",
-        qual2Sub: "Physics & Integrated Science Panel Head",
+        qual2Sub: "Physics & Integrated Science Panel Head · F.1–F.6",
         qual2Desc: "於宣道會陳朱素華紀念中學帶領科學及物理課程創新、探究式實驗設計及數據化評估分析。",
-        qual3Tag: "學術背景",
-        qual3Title: "香港中文大學理學院校友 · HKDSE 物理教育者",
-        qual3Sub: "CUHK Science Alumnus & HKDSE Physics Educator",
-        qual3Desc: "透過容錯式互動實驗、可視化成長追蹤及針對性練習，協助學生全面掌握 HKDSE 物理五冊核心概念。",
-        qual4Tag: "AI 與教學科技",
-        qual4Title: "AI 互動科學及物理實驗室開發者",
-        qual4Sub: "AI-Enhanced Science & Interactive Lab Developer",
-        qual4Desc: "自主開發 HTML5 物理模擬、AI 蘇格拉底式探究導師、即時課堂計分系統及學生能力分析儀表板。",
+        qual3Tag: "互動實驗室",
+        qual3Title: "HTML5 互動模擬與即時雲端課堂",
+        qual3Sub: "HTML5 Simulations & Firebase Live Classrooms",
+        qual3Desc: "透過容錯式虛擬實驗、即時課堂數據收集及 iPad 互動視覺回饋，讓抽象數理概念變得直觀易懂。",
+        qual4Tag: "AI 與數據分析",
+        qual4Title: "AI 探究導師與 HKDSE 數據分析",
+        qual4Sub: "AI Socratic Inquiry & HKDSE Data Analytics",
+        qual4Desc: "結合 AI 蘇格拉底式探究導師與學生能力儀表板，全面支援初中科學及 HKDSE 物理五冊溫習。",
         sec2Title: "精選教學與模擬神器",
         sec2Sub: "Curated Teaching & Simulation Vault · 分類整理的數理互動模擬、課堂管理與知識管理平台",
         viewGrouped: "按科目分類檢視",
@@ -1409,36 +1378,34 @@
         emptyTitle: "找不到符合條件的教學工具",
         emptyDesc: "請嘗試清除搜尋關鍵字或切換其他分類。",
         resetBtn: "重設所有篩選",
-        footerSub: "余老師 (Mr. Yu) — 物理科及綜合科學科科主任 · 教城教師獎創新教師獎2021得獎者",
+        footerSub: "余老師 (Mr. Yu) — 教城教師獎創新教師獎2021得獎者",
         footerAdminBtn: "🔒 後台管理 / Admin",
         backToTop: "↑ 返回頂部",
         copyUrl: "複製連結",
         launchTool: "開啟工具",
         detailsBtn: "詳情",
         searchPlaceholder: "搜尋模擬、HKDSE、AI、Interactive、Challenge、Dashboard...",
-        cloudLive: "雲端即時",
-        localCache: "本地快取",
-        rulesPending: "待設定規則",
+        cloudLive: "雲端同步",
+        localCache: "本機暫存",
+        syncError: "連線異常",
         syncing: "連線中...",
+        diagTitle: "Firebase 雲端同步診斷",
         // Admin UI
-        adminHeaderTitle: "余老師網站安全雲端後台 (Firebase Auth)",
-        signOutBtn: "登出帳號",
-        loginHeading: "管理員安全登入 (Firebase Auth)",
-        loginSub: "請輸入已授權的 Firebase 電郵及密碼，以管理教學工具、掃描 GitHub 專案及即時發佈更新。",
-        emailLabel: "管理員電郵 / Admin Email",
-        passwordLabel: "密碼 / Password",
-        forgotPwdBtn: "忘記密碼？寄送重設電郵",
-        signInBtn: "登入後台管理",
-        setupGuideTitle: "首次設定 Firebase 指南（只需 3 步）",
-        setupStep1: "開啟 Firebase Console (sci-interactive-data) → Authentication → Sign-in method → 啟用「電子郵件/密碼 (Email/Password)」。",
-        setupStep2: "前往 Authentication → Users → 按「新增使用者 (Add user)」，輸入余老師的管理員電郵與初始密碼。",
-        setupStep3: "前往 Realtime Database → Rules，貼上以下 JSON 並按 Publish（保留學生課堂 /lessons 正常運作，同時鎖定 /portfolio_mr_yu 僅限管理員寫入）：",
-        copyRulesBtn: "📋 複製 Rules JSON",
-        openRulesTabBtn: "前往規則與同步分頁",
+        adminHeaderTitle: "余老師網站雲端安全後台",
+        lockBtn: "鎖定 / 登出",
+        setupHeading: "首次設定管理員密碼",
+        setupSub: "GitHub 原始碼絕不含任何密碼。請在下方設定您的私人管理員密碼，系統會以隨機鹽值 (Salt) + SHA-256 加密並安全儲存至 Firebase 雲端。",
+        setupSubmitLabel: "🔐 儲存密碼至雲端並解鎖",
+        loginHeading: "管理員登入",
+        loginSub: "請輸入您的雲端管理員密碼，以管理教學工具、掃描 GitHub 專案及即時發佈更新。",
+        passwordLabel: "管理員密碼",
+        unlockBtn: "🔓 解鎖後台管理",
+        forgotTipTitle: "❓ 忘記密碼？重設方法",
+        forgotTipBody: "開啟 Firebase Console (sci-interactive-data) → Realtime Database → 刪除節點 lessons/mr_yu_portfolio_site/auth，然後重新整理本頁並按「後台管理」即可重新設定密碼。",
         tab1Label: "1. 掃描 GitHub (@ylk2017)",
         tab2Label: "2. 管理與排序工具",
-        tab3Label: "3. 帳號與密碼",
-        tab4Label: "4. 雲端同步、規則與備份",
+        tab3Label: "3. 雲端快速改密碼",
+        tab4Label: "4. 雲端同步與備份",
         ghUserLabel: "GitHub 帳號（僅限後台私人掃描）",
         scanGhBtn: "🔍 立即掃描 GitHub 專案",
         ghNewOnly: "僅顯示未收錄",
@@ -1453,30 +1420,26 @@
         fieldDescEn: "英文簡介",
         fieldDescZh: "中文簡介",
         fieldTags: "標籤（以逗號分隔）",
-        acctCardTitle: "目前已登入管理員帳號",
-        acctCardSub: "已透過 Firebase Authentication 驗證",
-        acctEmailLabel: "登入電郵",
-        acctResetEmailBtn: "📧 寄送重設密碼電郵",
-        changePwdTitle: "更改管理員密碼",
-        changePwdSub: "系統會先重新驗證您的目前密碼，驗證成功後立即更新 Firebase 密碼並同步至所有裝置。",
+        secBadgeTitle: "GitHub 原始碼零密碼外洩風險",
+        secBadgeSub: "僅將加鹽 SHA-256 雜湊值儲存於 Firebase 雲端 (lessons/mr_yu_portfolio_site/auth)",
+        lastPwdUpdate: "上次更新密碼時間：",
+        changePwdTitle: "雲端快速更改密碼",
+        changePwdSub: "系統會產生全新隨機 Salt 與 SHA-256 雜湊值，無需修改 GitHub 程式碼即可即時同步至所有裝置。",
         currPwdLabel: "目前密碼 *",
         newPwdLabel: "新密碼（至少 6 個字元）*",
-        confirmPwdLabel: "確認新密碼 *",
-        updatePwdBtn: "🔑 更新管理員密碼",
+        confirmPwdLabel: "確認密碼 *",
+        updatePwdBtn: "🔑 更新雲端密碼",
         cloudCardTitle: "Firebase 雲端同步與區域診斷",
-        cloudCardSub: "專用路徑 portfolio_mr_yu — 與學生課堂 /lessons 完全獨立。",
         forcePushBtn: "☁️ 強制同步目前清單至雲端",
         reprobeBtn: "🔄 重新偵測雲端連線",
-        rulesCardTitle: "可直接複製的 Firebase Realtime Database 規則",
-        rulesCardSub: "保留 /lessons 供學生互動課堂使用，同時保護 /portfolio_mr_yu 僅限已登入管理員修改。",
-        backupDownTitle: "下載 JSON 備份",
+        backupDownTitle: "匯出 JSON 備份",
         backupDownDesc: "將目前工具清單匯出為本機 .json 備份檔。",
         backupUpTitle: "匯入 JSON 備份",
         backupUpDesc: "還原 .json 備份並立即同步至 Firebase 雲端。",
         exportHtmlTitle: "匯出單檔 index.html",
-        exportHtmlDesc: "將目前清單內嵌為預設值並下載完整的單一 HTML 檔案。",
+        exportHtmlDesc: "將目前清單內嵌為預設值並下載完整的單一 HTML 檔案（仍不含任何密碼）。",
         resetCloudTitle: "重設雲端為預設 15 個工具",
-        resetCloudDesc: "還原最初 15 個精選工具並覆寫 portfolio_mr_yu/tools。",
+        resetCloudDesc: "還原最初 15 個精選工具並覆寫 Firebase 雲端資料。",
         resetStep1: "↩️ 重設為預設 15 項",
         resetStep2: "⚠️ 再按一次確認重設",
         cancelBtn: "取消"
@@ -1488,16 +1451,118 @@
     }
 
     // =========================================================
-    // 4. APPLICATION STATE
+    // 4. SALTED SHA-256 CRYPTO (WEB CRYPTO + PURE-JS FALLBACK)
+    // =========================================================
+    function generateSalt() {
+      const bytes = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Compact pure-JS SHA-256 fallback (works even over file:// or plain http://)
+    function sha256PureJs(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const result = [];
+      const words = [];
+      // UTF-8 encode first
+      const utf8 = unescape(encodeURIComponent(ascii));
+      const asciiBitLength = utf8.length * 8;
+
+      let hash = sha256PureJs.h || [];
+      let k = sha256PureJs.k || [];
+      let primeCounter = k.length;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      sha256PureJs.h = hash.slice(0, 8);
+      sha256PureJs.k = k;
+      hash = sha256PureJs.h.slice(0);
+
+      let padded = utf8 + "\x80";
+      while ((padded.length % 64) - 56) padded += "\x00";
+      for (let i = 0; i < padded.length; i++) {
+        const j = padded.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength | 0;
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result.push((b < 16 ? "0" : "") + b.toString(16));
+        }
+      }
+      return result.join("");
+    }
+
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const data = new TextEncoder().encode(str);
+          const digest = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (e) {
+        // Fallback to pure JS SHA-256
+      }
+      return sha256PureJs(str);
+    }
+
+    // =========================================================
+    // 5. APPLICATION STATE
     // =========================================================
     let currentTools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
+    let authData = null; // { salt, hash, updatedAt } loaded from Firebase / local fallback
+    let isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
     let currentLang = "en";
     let activeCategory = "all";
     let searchQuery = "";
     let sortBy = "curated";
     let viewMode = "grouped";
     let activeModalTool = null;
-    let currentUser = null;
     let activeAdminTab = "github";
     let adminFetchedRepos = [];
     let adminGhFilter = "new";
@@ -1506,21 +1571,19 @@
 
     // Firebase Runtime State
     let fbApp = null;
-    let fbAuth = null;
     let fbDb = null;
     let fbToolsRef = null;
-    let fbMetaRef = null;
+    let fbAuthRef = null;
     let cloudState = {
-      status: "syncing", // "connected" | "rules_pending" | "fallback" | "syncing"
+      status: "syncing", // "connected" | "fallback" | "error" | "syncing"
       activeUrl: null,
       lastUpdatedAt: null,
-      updatedBy: null,
       probeResults: [],
       lastError: null
     };
 
     // =========================================================
-    // 5. SECURITY & UTILITY HELPERS
+    // 6. SECURITY & UTILITY HELPERS
     // =========================================================
     function escHtml(str) {
       return String(str == null ? "" : str)
@@ -1560,7 +1623,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("hidden");
         toast.classList.remove("flex");
-      }, 3800);
+      }, 3600);
     }
 
     function copyTextSafe(text) {
@@ -1600,50 +1663,60 @@
       }
     };
 
-    function getLocalizedAuthError(err) {
-      const code = (err && err.code) || "";
-      const zh = currentLang === "zh";
-      switch (code) {
-        case "auth/invalid-credential":
-        case "auth/wrong-password":
-          return zh
-            ? "電郵或密碼不正確，請重新檢查後再試。"
-            : "Invalid email or password. Please double-check and try again.";
-        case "auth/user-not-found":
-          return zh
-            ? "找不到此管理員帳號，請先在 Firebase Console → Authentication → Users 新增使用者。"
-            : "No admin account found for this email. Add it in Firebase Console → Authentication → Users.";
-        case "auth/invalid-email":
-          return zh
-            ? "電郵格式不正確，請輸入有效的電郵地址。"
-            : "Please enter a valid email address.";
-        case "auth/operation-not-allowed":
-          return zh
-            ? "Firebase 尚未啟用「電子郵件/密碼」登入！請展開下方「首次設定指南」完成步驟 1。"
-            : "Email/Password sign-in is not enabled in Firebase yet. Expand the 3-step Setup Guide below (Step 1).";
-        case "auth/too-many-requests":
-          return zh
-            ? "嘗試次數過多，帳號暫時受保護。請稍後再試或使用「忘記密碼」重設。"
-            : "Too many failed attempts. Please wait a moment or use 'Forgot Password' to reset.";
-        case "auth/weak-password":
-          return zh
-            ? "密碼強度不足，請使用至少 6 個字元的密碼。"
-            : "Password is too weak. Please use at least 6 characters.";
-        case "auth/requires-recent-login":
-          return zh
-            ? "基於安全原因，請重新登入後再更改密碼。"
-            : "For security, please sign out and sign in again before changing your password.";
-        case "auth/network-request-failed":
-          return zh
-            ? "網路連線失敗，請檢查您的網路狀態。"
-            : "Network error. Please check your internet connection and try again.";
-        default:
-          return (err && err.message) || (zh ? "驗證發生錯誤，請稍後再試。" : "Authentication error. Please try again.");
+    window.updateStrengthMeter = function(val, barId, textId) {
+      const bar = document.getElementById(barId);
+      const txt = document.getElementById(textId);
+      if (!bar || !txt) return;
+      if (!val) {
+        bar.style.width = "0%";
+        bar.className = "h-full w-0 transition-all duration-200 rounded-full";
+        txt.textContent = "—";
+        txt.className = "text-[10px] font-bold text-slate-400 w-16 text-right";
+        return;
       }
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score <= 1) {
+        bar.style.width = "28%";
+        bar.className = "h-full transition-all duration-200 rounded-full bg-rose-500";
+        txt.textContent = currentLang === "zh" ? "偏弱" : "Weak";
+        txt.className = "text-[10px] font-bold text-rose-500 w-16 text-right";
+      } else if (score <= 3) {
+        bar.style.width = "64%";
+        bar.className = "h-full transition-all duration-200 rounded-full bg-amber-500";
+        txt.textContent = currentLang === "zh" ? "中等" : "Medium";
+        txt.className = "text-[10px] font-bold text-amber-500 w-16 text-right";
+      } else {
+        bar.style.width = "100%";
+        bar.className = "h-full transition-all duration-200 rounded-full bg-emerald-500";
+        txt.textContent = currentLang === "zh" ? "強" : "Strong";
+        txt.className = "text-[10px] font-bold text-emerald-500 w-16 text-right";
+      }
+    };
+
+    function showInlineAlert(boxId, message, type = "error") {
+      const box = document.getElementById(boxId);
+      box.textContent = message;
+      box.className = "rounded-2xl p-3.5 text-xs font-bold border " + (
+        type === "success"
+          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
+          : "bg-rose-500/15 border-rose-500/40 text-rose-700 dark:text-rose-300"
+      );
+      box.classList.remove("hidden");
+    }
+
+    function hideInlineAlert(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.add("hidden");
     }
 
     // =========================================================
-    // 6. BESPOKE INLINE SVG ARTWORK GENERATOR (15 PRESETS)
+    // 7. BESPOKE INLINE SVG ARTWORK GENERATOR (15 PRESETS)
     // =========================================================
     function getToolSvg(tool) {
       const key = tool.icon && tool.icon !== "auto" ? tool.icon : tool.category;
@@ -1673,9 +1746,9 @@
     }
 
     // =========================================================
-    // 7. FIREBASE MULTI-REGION PROBE, AUTH & REALTIME SYNC
+    // 8. FIREBASE MULTI-REGION PROBE & REALTIME SYNC
     // =========================================================
-    function updateCloudAndAuthUI() {
+    function updateCloudUI() {
       const navDot = document.getElementById("navCloudDot");
       const navTxt = document.getElementById("navCloudText");
       const mobTxt = document.getElementById("mobileCloudText");
@@ -1687,22 +1760,26 @@
       const adminStatus = document.getElementById("adminCloudStatusText");
       const adminCount = document.getElementById("adminCloudItemCount");
       const adminLast = document.getElementById("adminCloudLastSync");
-      const warnBanner = document.getElementById("adminWarningBanner");
-      const warnText = document.getElementById("adminWarningText");
 
       const tab4Pill = document.getElementById("tab4CloudPill");
-      const tab4Auth = document.getElementById("tab4AuthState");
       const tab4Region = document.getElementById("tab4RegionUrl");
       const tab4Last = document.getElementById("tab4LastSync");
-      const tab4By = document.getElementById("tab4UpdatedBy");
+
+      const diagStatus = document.getElementById("diagStatusVal");
+      const diagRegion = document.getElementById("diagRegionVal");
 
       const syncTimeStr = formatTime(cloudState.lastUpdatedAt);
       adminCount.textContent = `${currentTools.length} tools`;
       adminLast.textContent = `Last sync: ${syncTimeStr}`;
-      tab4Region.textContent = cloudState.activeUrl || "Not detected";
+      tab4Region.textContent = cloudState.activeUrl || "Not connected";
       tab4Last.textContent = syncTimeStr;
-      tab4By.textContent = cloudState.updatedBy || "—";
-      tab4Auth.textContent = currentUser ? currentUser.email : "Signed Out";
+      diagRegion.textContent = cloudState.activeUrl || "Not connected";
+
+      if (authData && authData.updatedAt) {
+        document.getElementById("authLastUpdatedVal").textContent = formatTime(authData.updatedAt);
+      } else {
+        document.getElementById("authLastUpdatedVal").textContent = "—";
+      }
 
       if (cloudState.status === "connected") {
         const label = t("cloudLive");
@@ -1711,54 +1788,48 @@
         mobTxt.textContent = "🟢 " + label;
         footDot.className = "w-2 h-2 rounded-full bg-emerald-400";
         footTxt.textContent = label;
-        footNote.textContent = `Firebase Cloud Live (${PORTFOLIO_ROOT}) · Last sync: ${syncTimeStr}`;
+        footNote.textContent = `Firebase Cloud Live (${PORTFOLIO_DB_PATH}) · Last sync: ${syncTimeStr}`;
 
         adminDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0";
         adminStatus.textContent = currentLang === "zh"
           ? "雲端即時同步已連線 — 更改將即時套用至所有訪客"
           : "Cloud Live — Changes publish to all visitors in real time";
-        warnBanner.classList.add("hidden");
 
         tab4Pill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30";
         tab4Pill.textContent = "🟢 " + label;
-      } else if (cloudState.status === "rules_pending") {
-        const label = t("rulesPending");
+        diagStatus.textContent = "🟢 " + label;
+      } else if (cloudState.status === "fallback") {
+        const label = t("localCache");
         navDot.className = "w-2 h-2 rounded-full bg-amber-400";
         navTxt.textContent = label;
         mobTxt.textContent = "🟡 " + label;
         footDot.className = "w-2 h-2 rounded-full bg-amber-400";
         footTxt.textContent = label;
-        footNote.textContent = "Region detected — awaiting Firebase RTDB Rules for /portfolio_mr_yu";
+        footNote.textContent = "Showing local cached catalog (offline / unreachable)";
 
         adminDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0";
         adminStatus.textContent = currentLang === "zh"
-          ? "已偵測資料庫區域 — 請在 Firebase Console 套用 portfolio_mr_yu 規則"
-          : "Region detected — Apply portfolio_mr_yu RTDB Rules in Firebase Console";
-        warnBanner.classList.remove("hidden");
-        warnText.textContent = currentLang === "zh"
-          ? "⚠️ 尚未開放 /portfolio_mr_yu 讀取/寫入規則。請到「4. 雲端同步、規則與備份」複製 Rules JSON 並發佈。"
-          : "⚠️ /portfolio_mr_yu rules not configured yet. Copy the Rules JSON in Tab 4 and publish in Firebase Console.";
+          ? "本機暫存模式 — 目前無法連線至 Firebase"
+          : "Local Cache Mode — Firebase currently unreachable";
 
         tab4Pill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30";
         tab4Pill.textContent = "🟡 " + label;
-      } else if (cloudState.status === "fallback") {
-        const label = t("localCache");
-        navDot.className = "w-2 h-2 rounded-full bg-slate-400";
+        diagStatus.textContent = "🟡 " + label;
+      } else if (cloudState.status === "error") {
+        const label = t("syncError");
+        navDot.className = "w-2 h-2 rounded-full bg-rose-500";
         navTxt.textContent = label;
-        mobTxt.textContent = "⚪ " + label;
-        footDot.className = "w-2 h-2 rounded-full bg-slate-400";
+        mobTxt.textContent = "🔴 " + label;
+        footDot.className = "w-2 h-2 rounded-full bg-rose-500";
         footTxt.textContent = label;
-        footNote.textContent = "Showing cached catalog (offline / unreachable)";
+        footNote.textContent = cloudState.lastError || "Sync error";
 
-        adminDot.className = "w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0";
-        adminStatus.textContent = currentLang === "zh"
-          ? "本地快取模式 — 無法連線至 Firebase Realtime Database"
-          : "Local Cache Mode — Unable to reach Firebase Realtime Database";
-        warnBanner.classList.remove("hidden");
-        warnText.textContent = `⚠️ ${cloudState.lastError || "Firebase unreachable — using Local Cache."}`;
+        adminDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0";
+        adminStatus.textContent = cloudState.lastError || label;
 
         tab4Pill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30";
         tab4Pill.textContent = "🔴 " + label;
+        diagStatus.textContent = "🔴 " + label;
       } else {
         const label = t("syncing");
         navDot.className = "w-2 h-2 rounded-full bg-slate-400 animate-pulse";
@@ -1769,100 +1840,62 @@
         adminDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400 animate-pulse shrink-0";
         adminStatus.textContent = label;
         tab4Pill.textContent = "⏳ " + label;
+        diagStatus.textContent = "⏳ " + label;
       }
 
-      // Render Probe Log in Tab 4
-      const probeEl = document.getElementById("tab4ProbeLog");
-      if (probeEl) {
-        probeEl.innerHTML = cloudState.probeResults.length
-          ? cloudState.probeResults.map(r => `
-            <div class="p-2 rounded-xl border ${r.ok ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300" : r.rulesPending ? "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300" : "bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500"} flex flex-wrap items-center justify-between gap-2">
-              <span class="truncate">${escHtml(r.url)}</span>
-              <span class="font-bold shrink-0">${r.ok ? "✅" : r.rulesPending ? "🟡" : "❌"} ${escHtml(r.msg)}</span>
-            </div>
-          `).join("")
-          : `<p class="text-slate-400">No probe entries yet.</p>`;
-      }
+      // Render Probe Log in both Tab 4 and Diagnostics Modal
+      const probeHtml = cloudState.probeResults.length
+        ? cloudState.probeResults.map(r => `
+          <div class="p-2 rounded-xl border ${r.ok ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500"} flex flex-wrap items-center justify-between gap-2">
+            <span class="truncate">${escHtml(r.url)}</span>
+            <span class="font-bold shrink-0">${r.ok ? "✅" : "❌"} ${escHtml(r.msg)}</span>
+          </div>
+        `).join("")
+        : `<p class="text-slate-400">No probe entries yet.</p>`;
 
-      // Auth-specific UI elements
+      const tab4Probe = document.getElementById("tab4ProbeLog");
+      const diagProbe = document.getElementById("diagProbeLog");
+      if (tab4Probe) tab4Probe.innerHTML = probeHtml;
+      if (diagProbe) diagProbe.innerHTML = probeHtml;
+
+      // Update Admin unlocked indicator dot
       const authDot = document.getElementById("navAdminAuthDot");
-      const headerControls = document.getElementById("adminHeaderAuthControls");
-      const headerEmail = document.getElementById("adminHeaderEmail");
-      const loginView = document.getElementById("adminLoginView");
-      const dashView = document.getElementById("adminDashboardView");
-
-      if (currentUser) {
+      const lockControls = document.getElementById("adminHeaderLockControls");
+      if (isAdminUnlocked) {
         authDot.classList.remove("hidden");
-        headerControls.classList.remove("hidden");
-        headerControls.classList.add("flex");
-        headerEmail.textContent = currentUser.email || "Admin";
-        document.getElementById("acctEmailVal").textContent = currentUser.email || "—";
-        document.getElementById("acctUidVal").textContent = currentUser.uid || "—";
-
-        loginView.classList.add("hidden");
-        dashView.classList.remove("hidden");
-        dashView.classList.add("flex");
+        lockControls.classList.remove("hidden");
+        lockControls.classList.add("flex");
       } else {
         authDot.classList.add("hidden");
-        headerControls.classList.add("hidden");
-        headerControls.classList.remove("flex");
-
-        dashView.classList.add("hidden");
-        dashView.classList.remove("flex");
-        loginView.classList.remove("hidden");
+        lockControls.classList.add("hidden");
+        lockControls.classList.remove("flex");
       }
     }
 
     async function probeRegion(baseUrl) {
       const cleanUrl = baseUrl.replace(/\/+$/, "");
       try {
-        const res = await fetch(`${cleanUrl}/${PORTFOLIO_ROOT}.json?shallow=true`, { cache: "no-store" });
+        const res = await fetch(`${cleanUrl}/lessons.json?shallow=true`, { cache: "no-store" });
         if (res.ok) {
-          return { url: cleanUrl, ok: true, rulesPending: false, msg: "200 OK (/portfolio_mr_yu readable)" };
+          return { url: cleanUrl, ok: true, msg: "200 OK (/lessons readable)" };
         }
-        if (res.status === 401 || res.status === 403) {
-          // Secondary probe against /lessons to detect active region when rules are pending
-          try {
-            const lessonRes = await fetch(`${cleanUrl}/lessons.json?shallow=true`, { cache: "no-store" });
-            if (lessonRes.ok) {
-              return {
-                url: cleanUrl,
-                ok: false,
-                rulesPending: true,
-                msg: "HTTP 401 on /portfolio_mr_yu (Active region detected via /lessons — Rules Pending)"
-              };
-            }
-          } catch (e) {}
-          return {
-            url: cleanUrl,
-            ok: false,
-            rulesPending: true,
-            msg: `HTTP ${res.status} (Permission Denied — Rules Pending)`
-          };
-        }
-        return { url: cleanUrl, ok: false, rulesPending: false, msg: `HTTP ${res.status}` };
+        return { url: cleanUrl, ok: false, msg: `HTTP ${res.status}` };
       } catch (err) {
-        return { url: cleanUrl, ok: false, rulesPending: false, msg: `Network error (${err.message || "offline"})` };
+        return { url: cleanUrl, ok: false, msg: `Network error (${err.message || "offline"})` };
       }
     }
 
-    function detachRtdbListeners() {
-      if (fbToolsRef) {
-        fbToolsRef.off();
-        fbToolsRef = null;
-      }
-      if (fbMetaRef) {
-        fbMetaRef.off();
-        fbMetaRef = null;
-      }
+    function detachListeners() {
+      if (fbToolsRef) { fbToolsRef.off(); fbToolsRef = null; }
+      if (fbAuthRef) { fbAuthRef.off(); fbAuthRef = null; }
     }
 
-    function attachRtdbListeners() {
+    function attachListeners() {
       if (!fbDb) return;
-      detachRtdbListeners();
+      detachListeners();
 
-      fbToolsRef = fbDb.ref(PORTFOLIO_TOOLS_PATH);
-      fbMetaRef = fbDb.ref(PORTFOLIO_META_PATH);
+      fbToolsRef = fbDb.ref(`${PORTFOLIO_DB_PATH}/tools`);
+      fbAuthRef = fbDb.ref(`${PORTFOLIO_DB_PATH}/auth`);
 
       fbToolsRef.on(
         "value",
@@ -1870,35 +1903,43 @@
           const val = snapshot.val();
           cloudState.status = "connected";
           cloudState.lastError = null;
+          cloudState.lastUpdatedAt = Date.now();
           if (Array.isArray(val) && val.length > 0) {
             currentTools = val;
-            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(currentTools));
+            localStorage.setItem(LOCAL_TOOLS_CACHE_KEY, JSON.stringify(currentTools));
           }
-          updateCloudAndAuthUI();
+          updateCloudUI();
           renderVault();
-          if (currentUser) {
+          if (isAdminUnlocked) {
             renderAdminManageList();
             if (adminFetchedRepos.length) renderAdminGitHubRepos();
           }
         },
         err => {
-          const isPerm = String(err.code || err.message || "").toUpperCase().includes("PERMISSION_DENIED");
-          cloudState.status = isPerm ? "rules_pending" : "fallback";
+          cloudState.status = "error";
           cloudState.lastError = err.message || err.code;
-          loadLocalCache();
-          updateCloudAndAuthUI();
+          loadLocalCaches();
+          updateCloudUI();
           renderVault();
         }
       );
 
-      fbMetaRef.on(
+      fbAuthRef.on(
         "value",
         snapshot => {
-          const meta = snapshot.val();
-          if (meta) {
-            cloudState.lastUpdatedAt = meta.updatedAt || cloudState.lastUpdatedAt;
-            cloudState.updatedBy = meta.updatedBy || cloudState.updatedBy;
-            updateCloudAndAuthUI();
+          const val = snapshot.val();
+          if (val && val.salt && val.hash) {
+            authData = val;
+            localStorage.setItem(LOCAL_AUTH_CACHE_KEY, JSON.stringify(val));
+          } else {
+            authData = null;
+            localStorage.removeItem(LOCAL_AUTH_CACHE_KEY);
+          }
+          updateCloudUI();
+          // Refresh admin gate view if modal is currently open and locked
+          const am = document.getElementById("adminModal");
+          if (!am.classList.contains("hidden") && !isAdminUnlocked) {
+            renderAdminGateView();
           }
         },
         () => {}
@@ -1909,11 +1950,9 @@
       cloudState.status = "syncing";
       cloudState.probeResults = [];
       cloudState.lastError = null;
-      updateCloudAndAuthUI();
+      updateCloudUI();
 
       let readyUrl = null;
-      let rulesPendingUrl = null;
-
       for (const url of CANDIDATE_DB_URLS) {
         const result = await probeRegion(url);
         cloudState.probeResults.push(result);
@@ -1921,256 +1960,229 @@
           readyUrl = result.url;
           break;
         }
-        if (result.rulesPending && !rulesPendingUrl) {
-          rulesPendingUrl = result.url;
-        }
       }
 
-      const chosenUrl = readyUrl || rulesPendingUrl || CANDIDATE_DB_URLS[0];
-      cloudState.activeUrl = readyUrl || rulesPendingUrl || null;
+      if (!readyUrl) {
+        cloudState.status = "fallback";
+        cloudState.activeUrl = null;
+        cloudState.lastError = "All Firebase RTDB regions unreachable";
+        loadLocalCaches();
+        updateCloudUI();
+        renderVault();
+        return false;
+      }
 
+      cloudState.activeUrl = readyUrl;
       try {
-        // Initialize default Firebase app once so Auth session persists cleanly
         if (!fbApp) {
           fbApp = firebase.apps.length
             ? firebase.app()
-            : firebase.initializeApp({ ...FIREBASE_BASE_CONFIG, databaseURL: chosenUrl });
-          fbAuth = fbApp.auth();
-          fbAuth.onAuthStateChanged(user => {
-            currentUser = user || null;
-            updateCloudAndAuthUI();
-            if (currentUser) {
-              switchAdminTab(activeAdminTab);
-              renderAdminManageList();
-            }
-          });
+            : firebase.initializeApp({ ...FIREBASE_BASE_CONFIG, databaseURL: readyUrl });
         }
-
-        // Bind Realtime Database to the discovered region URL
-        fbDb = fbApp.database(chosenUrl);
-
-        if (readyUrl) {
-          cloudState.status = "connected";
-          attachRtdbListeners();
-          return true;
-        } else if (rulesPendingUrl) {
-          cloudState.status = "rules_pending";
-          loadLocalCache();
-          updateCloudAndAuthUI();
-          renderVault();
-          return false;
-        } else {
-          cloudState.status = "fallback";
-          cloudState.lastError = "All Firebase RTDB candidate regions unreachable";
-          loadLocalCache();
-          updateCloudAndAuthUI();
-          renderVault();
-          return false;
-        }
+        fbDb = fbApp.database(readyUrl);
+        attachListeners();
+        return true;
       } catch (err) {
-        cloudState.status = "fallback";
-        cloudState.lastError = err.message || "Firebase initialization failed";
-        loadLocalCache();
-        updateCloudAndAuthUI();
+        cloudState.status = "error";
+        cloudState.lastError = err.message || "Firebase init failed";
+        loadLocalCaches();
+        updateCloudUI();
         renderVault();
         return false;
       }
     }
 
-    function loadLocalCache() {
+    function loadLocalCaches() {
       try {
-        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            currentTools = parsed;
-            return;
-          }
+        const rawTools = localStorage.getItem(LOCAL_TOOLS_CACHE_KEY);
+        if (rawTools) {
+          const parsed = JSON.parse(rawTools);
+          if (Array.isArray(parsed) && parsed.length > 0) currentTools = parsed;
         }
       } catch (e) {}
-      currentTools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
+      try {
+        const rawAuth = localStorage.getItem(LOCAL_AUTH_CACHE_KEY);
+        if (rawAuth) {
+          const parsedAuth = JSON.parse(rawAuth);
+          if (parsedAuth && parsedAuth.salt && parsedAuth.hash) authData = parsedAuth;
+        }
+      } catch (e) {}
     }
 
-    // Cross-tab localStorage sync when offline/cached
     window.addEventListener("storage", e => {
-      if (e.key === LOCAL_CACHE_KEY && cloudState.status !== "connected") {
-        loadLocalCache();
+      if (e.key === LOCAL_TOOLS_CACHE_KEY && cloudState.status !== "connected") {
+        loadLocalCaches();
         renderVault();
-        if (currentUser) renderAdminManageList();
+        if (isAdminUnlocked) renderAdminManageList();
       }
     });
 
-    // Authoritative Cloud Save (Requires Authenticated Firebase User)
     async function saveCatalogToCloud(updatedTools) {
-      if (!currentUser) {
-        showToast(currentLang === "zh" ? "請先登入管理員帳號。" : "Please sign in as Admin first.", "error");
+      if (!isAdminUnlocked) {
+        showToast(currentLang === "zh" ? "請先解鎖管理員後台。" : "Please unlock Admin first.", "error");
         return false;
       }
-
       currentTools = updatedTools;
-      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(updatedTools));
+      localStorage.setItem(LOCAL_TOOLS_CACHE_KEY, JSON.stringify(updatedTools));
       renderVault();
       renderAdminManageList();
 
       if (!fbDb) {
-        showToast("Firebase DB not initialized. Saved to local cache.", "warn");
+        showToast(currentLang === "zh" ? "離線模式：已儲存至本機暫存。" : "Offline: saved to local cache.", "warn");
         return false;
       }
 
       try {
-        const now = Date.now();
-        await fbDb.ref(PORTFOLIO_TOOLS_PATH).set(updatedTools);
-        await fbDb.ref(PORTFOLIO_META_PATH).set({
-          updatedAt: now,
-          updatedBy: currentUser.email || currentUser.uid
-        });
-
-        cloudState.lastUpdatedAt = now;
-        cloudState.updatedBy = currentUser.email || currentUser.uid;
-        if (cloudState.status !== "connected") {
-          cloudState.status = "connected";
-          attachRtdbListeners();
-        }
-        updateCloudAndAuthUI();
+        await fbDb.ref(`${PORTFOLIO_DB_PATH}/tools`).set(updatedTools);
+        cloudState.lastUpdatedAt = Date.now();
+        cloudState.status = "connected";
+        updateCloudUI();
         showToast(
-          currentLang === "zh"
-            ? "已同步至 Firebase 雲端 — 所有訪客即時更新！"
-            : "Synced to Firebase Cloud — Live for all visitors!",
+          currentLang === "zh" ? "已同步至 Firebase 雲端 — 所有訪客即時更新！" : "Synced to Firebase Cloud — Live for all visitors!",
           "success"
         );
         return true;
       } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        const isPerm = msg.toUpperCase().includes("PERMISSION_DENIED");
-        cloudState.status = isPerm ? "rules_pending" : "fallback";
-        cloudState.lastError = isPerm
-          ? "PERMISSION_DENIED: Update Realtime Database Rules in Tab 4 to allow auth != null writes on /portfolio_mr_yu."
-          : `Write failed: ${msg}`;
-        updateCloudAndAuthUI();
-        showToast(
-          isPerm
-            ? (currentLang === "zh"
-                ? "寫入被拒絕 (PERMISSION_DENIED)！請到分頁 4 複製並發佈 Firebase Rules。"
-                : "Write rejected (PERMISSION_DENIED)! Copy & publish the Rules JSON in Tab 4.")
-            : `Cloud write failed: ${msg}`,
-          "error"
-        );
+        cloudState.status = "error";
+        cloudState.lastError = err.message || String(err);
+        updateCloudUI();
+        showToast(`Cloud sync failed: ${cloudState.lastError}`, "error");
         return false;
       }
     }
 
-    // =========================================================
-    // 8. FIREBASE AUTH HANDLERS (LOGIN, RESET, CHANGE PASSWORD)
-    // =========================================================
-    function showInlineAlert(boxId, message, type = "error") {
-      const box = document.getElementById(boxId);
-      box.textContent = message;
-      box.className = "rounded-2xl p-3.5 text-xs font-bold border " + (
-        type === "success"
-          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
-          : "bg-rose-500/15 border-rose-500/40 text-rose-700 dark:text-rose-300"
-      );
-      box.classList.remove("hidden");
+    async function saveAuthToCloud(newAuthObj) {
+      authData = newAuthObj;
+      localStorage.setItem(LOCAL_AUTH_CACHE_KEY, JSON.stringify(newAuthObj));
+      if (!fbDb) {
+        updateCloudUI();
+        return true;
+      }
+      await fbDb.ref(`${PORTFOLIO_DB_PATH}/auth`).set(newAuthObj);
+      updateCloudUI();
+      return true;
     }
 
-    function hideInlineAlert(boxId) {
-      document.getElementById(boxId).classList.add("hidden");
+    // =========================================================
+    // 9. ADMIN AUTH: FIRST-TIME SETUP, LOGIN & QUICK CHANGE
+    // =========================================================
+    function renderAdminGateView() {
+      const setupView = document.getElementById("adminSetupView");
+      const loginView = document.getElementById("adminLoginView");
+      const dashView = document.getElementById("adminDashboardView");
+
+      setupView.classList.add("hidden");
+      loginView.classList.add("hidden");
+      dashView.classList.add("hidden");
+      dashView.classList.remove("flex");
+
+      if (isAdminUnlocked) {
+        dashView.classList.remove("hidden");
+        dashView.classList.add("flex");
+        switchAdminTab(activeAdminTab);
+        renderAdminManageList();
+      } else if (!authData || !authData.salt || !authData.hash) {
+        setupView.classList.remove("hidden");
+        hideInlineAlert("setupAlertBox");
+        setTimeout(() => document.getElementById("setupPwdInput").focus(), 60);
+      } else {
+        loginView.classList.remove("hidden");
+        hideInlineAlert("loginAlertBox");
+        setTimeout(() => document.getElementById("loginPwdInput").focus(), 60);
+      }
+      updateCloudUI();
     }
 
-    document.getElementById("firebaseLoginForm").addEventListener("submit", async e => {
+    // First-Time Setup Submit
+    document.getElementById("firstTimeSetupForm").addEventListener("submit", async e => {
       e.preventDefault();
-      hideInlineAlert("loginAlertBox");
-      const email = document.getElementById("loginEmailInput").value.trim();
-      const pwd = document.getElementById("loginPwdInput").value;
-      const btn = document.getElementById("loginSubmitBtn");
-      const spinner = document.getElementById("loginSpinner");
+      hideInlineAlert("setupAlertBox");
+      const pwd = document.getElementById("setupPwdInput").value;
+      const confirmPwd = document.getElementById("setupConfirmInput").value;
 
-      if (!fbAuth) {
-        showInlineAlert("loginAlertBox", "Firebase Auth is still initializing. Please try again.");
+      if (pwd.length < 6) {
+        showInlineAlert("setupAlertBox", currentLang === "zh" ? "密碼至少需要 6 個字元。" : "Password must be at least 6 characters.", "error");
+        return;
+      }
+      if (pwd !== confirmPwd) {
+        showInlineAlert("setupAlertBox", currentLang === "zh" ? "兩次輸入的密碼不一致。" : "Passwords do not match.", "error");
         return;
       }
 
+      const btn = document.getElementById("setupSubmitBtn");
+      const spinner = document.getElementById("setupSpinner");
       btn.disabled = true;
       spinner.classList.remove("hidden");
+
       try {
-        await fbAuth.signInWithEmailAndPassword(email, pwd);
-        document.getElementById("loginPwdInput").value = "";
-        showToast(currentLang === "zh" ? "管理員登入成功！🔓" : "Signed in as Admin! 🔓", "success");
+        const salt = generateSalt();
+        const hash = await sha256Hex(`${salt}:${pwd}`);
+        await saveAuthToCloud({ salt, hash, updatedAt: Date.now() });
+
+        isAdminUnlocked = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        document.getElementById("firstTimeSetupForm").reset();
+        updateStrengthMeter("", "setupStrengthBar", "setupStrengthText");
+        renderAdminGateView();
+        showToast(currentLang === "zh" ? "管理員密碼已加密儲存至雲端並解鎖！🔓" : "Admin password saved to Cloud & unlocked! 🔓", "success");
       } catch (err) {
-        showInlineAlert("loginAlertBox", getLocalizedAuthError(err), "error");
+        showInlineAlert("setupAlertBox", `Failed to save password: ${err.message || err}`, "error");
       } finally {
         btn.disabled = false;
         spinner.classList.add("hidden");
       }
     });
 
-    window.handleSendResetEmailFromLogin = async function() {
+    // Admin Login Submit
+    document.getElementById("adminLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
       hideInlineAlert("loginAlertBox");
-      const email = document.getElementById("loginEmailInput").value.trim();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showInlineAlert(
-          "loginAlertBox",
-          currentLang === "zh"
-            ? "請先在上方輸入您的管理員電郵地址，再按「忘記密碼」。"
-            : "Please enter your admin email address above first, then click 'Forgot Password'.",
-          "error"
-        );
-        document.getElementById("loginEmailInput").focus();
+      if (!authData || !authData.salt || !authData.hash) {
+        renderAdminGateView();
         return;
       }
 
-      try {
-        await fbAuth.sendPasswordResetEmail(email);
-        showInlineAlert(
-          "loginAlertBox",
-          currentLang === "zh"
-            ? `✅ 重設密碼連結已寄出至 ${email}，請查收電郵（含垃圾郵件匣）。`
-            : `✅ Password reset link sent to ${email}. Check your inbox (and spam folder).`,
-          "success"
-        );
-      } catch (err) {
-        showInlineAlert("loginAlertBox", getLocalizedAuthError(err), "error");
-      }
-    };
+      const pwd = document.getElementById("loginPwdInput").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      const spinner = document.getElementById("loginSpinner");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
 
-    window.handleSendResetEmailFromAccount = async function() {
-      if (!currentUser || !currentUser.email) return;
       try {
-        await fbAuth.sendPasswordResetEmail(currentUser.email);
-        showToast(
-          currentLang === "zh"
-            ? `已寄出重設密碼電郵至 ${currentUser.email}`
-            : `Reset email sent to ${currentUser.email}`,
-          "success"
-        );
+        const computed = await sha256Hex(`${authData.salt}:${pwd}`);
+        if (computed === authData.hash) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+          document.getElementById("loginPwdInput").value = "";
+          renderAdminGateView();
+          showToast(currentLang === "zh" ? "後台管理已解鎖！🔓" : "Admin Backend unlocked! 🔓", "success");
+        } else {
+          showInlineAlert("loginAlertBox", currentLang === "zh" ? "密碼不正確，請重新輸入。" : "Incorrect password. Please try again.", "error");
+        }
       } catch (err) {
-        showToast(getLocalizedAuthError(err), "error");
+        showInlineAlert("loginAlertBox", err.message || "Verification error", "error");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
       }
-    };
+    });
 
+    // Quick Cloud Password Change Submit (Tab 3)
     document.getElementById("changePasswordForm").addEventListener("submit", async e => {
       e.preventDefault();
       hideInlineAlert("changePwdAlert");
-      if (!currentUser || !currentUser.email) return;
+      if (!isAdminUnlocked || !authData) return;
 
-      const currentPwd = document.getElementById("currentPwdInput").value;
+      const currPwd = document.getElementById("currentPwdInput").value;
       const newPwd = document.getElementById("newPwdInput").value;
       const confirmPwd = document.getElementById("confirmPwdInput").value;
 
       if (newPwd.length < 6) {
-        showInlineAlert(
-          "changePwdAlert",
-          currentLang === "zh" ? "新密碼至少需要 6 個字元。" : "New password must be at least 6 characters.",
-          "error"
-        );
+        showInlineAlert("changePwdAlert", currentLang === "zh" ? "新密碼至少需要 6 個字元。" : "New password must be at least 6 characters.", "error");
         return;
       }
       if (newPwd !== confirmPwd) {
-        showInlineAlert(
-          "changePwdAlert",
-          currentLang === "zh" ? "兩次輸入的新密碼不一致。" : "New password and confirmation do not match.",
-          "error"
-        );
+        showInlineAlert("changePwdAlert", currentLang === "zh" ? "兩次輸入的新密碼不一致。" : "New password and confirmation do not match.", "error");
         return;
       }
 
@@ -2180,40 +2192,36 @@
       spinner.classList.remove("hidden");
 
       try {
-        const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, currentPwd);
-        await currentUser.reauthenticateWithCredential(cred);
-        await currentUser.updatePassword(newPwd);
+        const checkHash = await sha256Hex(`${authData.salt}:${currPwd}`);
+        if (checkHash !== authData.hash) {
+          showInlineAlert("changePwdAlert", currentLang === "zh" ? "目前密碼不正確。" : "Current password is incorrect.", "error");
+          return;
+        }
+        const newSalt = generateSalt();
+        const newHash = await sha256Hex(`${newSalt}:${newPwd}`);
+        await saveAuthToCloud({ salt: newSalt, hash: newHash, updatedAt: Date.now() });
+
         document.getElementById("changePasswordForm").reset();
-        showInlineAlert(
-          "changePwdAlert",
-          currentLang === "zh"
-            ? "✅ 管理員密碼已成功更新！下次登入請使用新密碼。"
-            : "✅ Admin password updated successfully across all devices!",
-          "success"
-        );
-        showToast(currentLang === "zh" ? "密碼已更新！🔑" : "Password updated! 🔑", "success");
+        updateStrengthMeter("", "changeStrengthBar", "changeStrengthText");
+        showInlineAlert("changePwdAlert", currentLang === "zh" ? "✅ 雲端管理員密碼已成功更新並同步至所有裝置！" : "✅ Cloud Admin password updated and synced across all devices!", "success");
+        showToast(currentLang === "zh" ? "密碼已更新至雲端！🔑" : "Cloud password updated! 🔑", "success");
       } catch (err) {
-        showInlineAlert("changePwdAlert", getLocalizedAuthError(err), "error");
+        showInlineAlert("changePwdAlert", `Update failed: ${err.message || err}`, "error");
       } finally {
         btn.disabled = false;
         spinner.classList.add("hidden");
       }
     });
 
-    window.handleSignOut = async function() {
-      if (!fbAuth) return;
-      try {
-        await fbAuth.signOut();
-        hideInlineAlert("loginAlertBox");
-        hideInlineAlert("changePwdAlert");
-        showToast(currentLang === "zh" ? "已安全登出後台 🔒" : "Signed out safely 🔒", "success");
-      } catch (err) {
-        showToast(err.message || "Sign out failed", "error");
-      }
+    window.handleAdminLogout = function() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      renderAdminGateView();
+      showToast(currentLang === "zh" ? "已安全鎖定後台 🔒" : "Admin Backend locked 🔒", "success");
     };
 
     // =========================================================
-    // 9. LANGUAGE, THEME & NAVIGATION
+    // 10. LANGUAGE, THEME & NAVIGATION
     // =========================================================
     function applyLanguage() {
       const dict = I18N[currentLang];
@@ -2223,9 +2231,9 @@
       });
       document.getElementById("searchInput").placeholder = dict.searchPlaceholder;
       document.getElementById("langToggleLabel").textContent = currentLang === "en" ? "繁中" : "EN";
-      updateCloudAndAuthUI();
+      updateCloudUI();
       renderVault();
-      if (currentUser) {
+      if (isAdminUnlocked) {
         renderAdminManageList();
         if (adminFetchedRepos.length) renderAdminGitHubRepos();
       }
@@ -2248,14 +2256,14 @@
     });
 
     // =========================================================
-    // 10. PUBLIC TOOL VAULT RENDERING (SECTION 02)
+    // 11. PUBLIC TOOL VAULT RENDERING (SECTION 02)
     // =========================================================
     function updateCounts() {
       const counts = { all: currentTools.length, physics: 0, is: 0, classroom: 0, km: 0 };
       currentTools.forEach(item => {
         if (counts[item.category] !== undefined) counts[item.category]++;
       });
-      document.getElementById("metricTotalTools").textContent = counts.all;
+      document.getElementById("metricTotalTools").textContent = counts.all + "+";
       document.getElementById("qcCountPhysics").textContent = counts.physics;
       document.getElementById("qcCountIs").textContent = counts.is;
       document.getElementById("qcCountClassroom").textContent = counts.classroom;
@@ -2301,7 +2309,6 @@
 
       return `
         <article class="group rounded-3xl bg-white/95 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/70 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col">
-          <!-- Custom SVG Preview Artwork -->
           <div onclick="openToolModal('${escHtml(tool.id)}', ${displayNum})" class="relative h-36 bg-slate-900 cursor-pointer overflow-hidden">
             ${getToolSvg(tool)}
             <div class="absolute top-3 left-3 flex items-center gap-1.5">
@@ -2312,7 +2319,6 @@
             </div>
           </div>
 
-          <!-- Card Content -->
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div>
               <h3 onclick="openToolModal('${escHtml(tool.id)}', ${displayNum})" class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors cursor-pointer leading-snug">
@@ -2347,7 +2353,6 @@
       const counts = updateCounts();
       renderCategoryPills(counts);
 
-      // Highlight matching hot keyword chip
       document.querySelectorAll(".hot-chip").forEach(btn => {
         const kw = btn.getAttribute("data-kw").toLowerCase();
         const isSelected = searchQuery.trim().toLowerCase() === kw;
@@ -2417,21 +2422,15 @@
       }
     }
 
-    // Public Vault Filter & View Events
-    window.setCategory = function(cat) {
-      activeCategory = cat;
-      renderVault();
-    };
-
+    window.setCategory = function(cat) { activeCategory = cat; renderVault(); };
     window.quickJumpCategory = function(cat) {
       activeCategory = cat;
       renderVault();
       document.getElementById("vault").scrollIntoView({ behavior: "smooth" });
     };
-
     window.applyHotKeyword = function(kw) {
       const inp = document.getElementById("searchInput");
-      if (searchQuery.trim().toLowerCase() === kw.toLowerCase()) {
+      if (!kw || searchQuery.trim().toLowerCase() === kw.toLowerCase()) {
         searchQuery = "";
         inp.value = "";
         document.getElementById("clearSearchBtn").classList.add("hidden");
@@ -2456,18 +2455,10 @@
       clearSearchBtn.classList.add("hidden");
       renderVault();
     });
-
-    document.getElementById("sortSelect").addEventListener("change", e => {
-      sortBy = e.target.value;
-      renderVault();
-    });
-
+    document.getElementById("sortSelect").addEventListener("change", e => { sortBy = e.target.value; renderVault(); });
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      activeCategory = "all";
-      searchQuery = "";
-      sortBy = "curated";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
+      activeCategory = "all"; searchQuery = ""; sortBy = "curated";
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
       document.getElementById("sortSelect").value = "curated";
       renderVault();
     });
@@ -2480,26 +2471,16 @@
       grpBtn.className = viewMode === "grouped" ? activeCls : idleCls;
       grdBtn.className = viewMode === "grid" ? activeCls : idleCls;
     }
-
-    document.getElementById("viewGroupedBtn").addEventListener("click", () => {
-      viewMode = "grouped";
-      updateViewToggleUI();
-      renderVault();
-    });
-    document.getElementById("viewGridBtn").addEventListener("click", () => {
-      viewMode = "grid";
-      updateViewToggleUI();
-      renderVault();
-    });
+    document.getElementById("viewGroupedBtn").addEventListener("click", () => { viewMode = "grouped"; updateViewToggleUI(); renderVault(); });
+    document.getElementById("viewGridBtn").addEventListener("click", () => { viewMode = "grid"; updateViewToggleUI(); renderVault(); });
 
     // =========================================================
-    // 11. TOOL DETAIL MODAL
+    // 12. MODALS (TOOL DETAIL, DIAGNOSTICS, ADMIN)
     // =========================================================
     window.openToolModal = function(toolId, num) {
       const tool = currentTools.find(item => item.id === toolId);
       if (!tool) return;
       activeModalTool = tool;
-
       const meta = CATEGORY_META[tool.category] || CATEGORY_META.physics;
       const safeUrl = sanitizeUrl(tool.url);
       const plat = getPlatformInfo(safeUrl);
@@ -2515,7 +2496,6 @@
       platEl.textContent = plat.label;
       platEl.className = `px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${plat.cls}`;
       document.getElementById("modalLaunchLink").href = safeUrl;
-
       document.getElementById("modalTags").innerHTML = (tool.tags || [])
         .map(tag => `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${escHtml(tag)}</span>`)
         .join("");
@@ -2532,7 +2512,6 @@
       modal.classList.remove("flex");
       document.body.style.overflow = "";
     }
-
     document.getElementById("closeModalBtn").addEventListener("click", closeToolModal);
     document.getElementById("modalBackdrop").addEventListener("click", closeToolModal);
     document.getElementById("modalCopyBtn").addEventListener("click", () => {
@@ -2542,24 +2521,27 @@
       }
     });
 
-    // =========================================================
-    // 12. ADMIN MODAL & 4-TAB CONTROLLERS
-    // =========================================================
+    window.openDiagnosticsModal = function() {
+      updateCloudUI();
+      const dm = document.getElementById("diagModal");
+      dm.classList.remove("hidden");
+      dm.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+    window.closeDiagnosticsModal = function() {
+      const dm = document.getElementById("diagModal");
+      dm.classList.add("hidden");
+      dm.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
     window.openAdminModal = function() {
-      updateCloudAndAuthUI();
-      if (currentUser) {
-        switchAdminTab(activeAdminTab);
-        renderAdminManageList();
-      } else {
-        hideInlineAlert("loginAlertBox");
-        setTimeout(() => document.getElementById("loginEmailInput").focus(), 60);
-      }
+      renderAdminGateView();
       const am = document.getElementById("adminModal");
       am.classList.remove("hidden");
       am.classList.add("flex");
       document.body.style.overflow = "hidden";
     };
-
     window.closeAdminModal = function() {
       const am = document.getElementById("adminModal");
       am.classList.add("hidden");
@@ -2569,7 +2551,7 @@
 
     window.switchAdminTab = function(tabName) {
       activeAdminTab = tabName;
-      ["github", "manage", "account", "cloud"].forEach(name => {
+      ["github", "manage", "security", "cloud"].forEach(name => {
         const panel = document.getElementById("adminTab" + name.charAt(0).toUpperCase() + name.slice(1));
         if (panel) panel.classList.toggle("hidden", name !== tabName);
       });
@@ -2580,17 +2562,15 @@
           : "admin-tab-btn min-h-[40px] px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200";
       });
       if (tabName === "manage") renderAdminManageList();
-      if (tabName === "cloud") updateCloudAndAuthUI();
+      if (tabName === "cloud" || tabName === "security") updateCloudUI();
     };
 
-    // --- Tab 1: Private GitHub Scanner ---
+    // =========================================================
+    // 13. ADMIN TAB 1: PRIVATE GITHUB SCANNER
+    // =========================================================
     function getRepoLiveUrl(repo, user) {
-      if (repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())) {
-        return repo.homepage.trim();
-      }
-      if (repo.has_pages) {
-        return `https://${user}.github.io/${repo.name}/`;
-      }
+      if (repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())) return repo.homepage.trim();
+      if (repo.has_pages) return `https://${user}.github.io/${repo.name}/`;
       return repo.html_url;
     }
 
@@ -2615,7 +2595,7 @@
     };
 
     window.adminFetchGitHubRepos = async function() {
-      if (!currentUser) return;
+      if (!isAdminUnlocked) return;
       const user = document.getElementById("adminGhUserInput").value.trim() || GITHUB_DEFAULT_USER;
       const listEl = document.getElementById("adminGhRepoList");
       listEl.innerHTML = `<p class="text-xs font-bold text-cyan-500 animate-pulse">Scanning GitHub repositories for @${escHtml(user)}...</p>`;
@@ -2713,12 +2693,13 @@
         descZh: repo.description || "余老師開發的互動數理教學工具。",
         tags: ["Interactive", repo.has_pages ? "Simulation" : "GitHub"]
       };
-      const updated = [...currentTools, newTool];
-      await saveCatalogToCloud(updated);
+      await saveCatalogToCloud([...currentTools, newTool]);
       renderAdminGitHubRepos();
     };
 
-    // --- Tab 2: Manage & Sort Tools ---
+    // =========================================================
+    // 14. ADMIN TAB 2: MANAGE & SORT TOOLS
+    // =========================================================
     function renderAdminManageList() {
       const container = document.getElementById("adminManageList");
       if (!container) return;
@@ -2727,9 +2708,7 @@
         const catTools = currentTools.filter(item => item.category === cat);
         return `
           <div class="rounded-2xl p-4 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h5 class="text-xs font-extrabold text-slate-900 dark:text-white">${meta.icon} ${meta.en} (${meta.zh}) — ${catTools.length}</h5>
-            </div>
+            <h5 class="text-xs font-extrabold text-slate-900 dark:text-white">${meta.icon} ${meta.en} (${meta.zh}) — ${catTools.length}</h5>
             ${catTools.length === 0 ? `<p class="text-[11px] text-slate-400">No tools in this category.</p>` : catTools.map((item, i) => `
               <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
@@ -2816,52 +2795,36 @@
       const target = currentTools.find(item => item.id === id);
       if (!target) return;
       const catIndices = [];
-      currentTools.forEach((item, idx) => {
-        if (item.category === target.category) catIndices.push(idx);
-      });
+      currentTools.forEach((item, idx) => { if (item.category === target.category) catIndices.push(idx); });
       const pos = catIndices.findIndex(idx => currentTools[idx].id === id);
       const swapPos = pos + dir;
       if (swapPos < 0 || swapPos >= catIndices.length) return;
 
       const updated = [...currentTools];
-      const a = catIndices[pos];
-      const b = catIndices[swapPos];
+      const a = catIndices[pos], b = catIndices[swapPos];
       [updated[a], updated[b]] = [updated[b], updated[a]];
       await saveCatalogToCloud(updated);
     };
 
-    window.armDeleteTool = function(id) {
-      pendingDeleteId = id;
-      renderAdminManageList();
-    };
-    window.cancelDeleteTool = function() {
-      pendingDeleteId = null;
-      renderAdminManageList();
-    };
+    window.armDeleteTool = function(id) { pendingDeleteId = id; renderAdminManageList(); };
+    window.cancelDeleteTool = function() { pendingDeleteId = null; renderAdminManageList(); };
     window.confirmDeleteTool = async function(id) {
       pendingDeleteId = null;
-      const updated = currentTools.filter(item => item.id !== id);
-      await saveCatalogToCloud(updated);
+      await saveCatalogToCloud(currentTools.filter(item => item.id !== id));
     };
 
-    // --- Tab 4: Cloud Sync, Rules & Backup ---
-    window.forcePushToCloud = async function() {
-      await saveCatalogToCloud(currentTools);
-    };
+    // =========================================================
+    // 15. ADMIN TAB 4: CLOUD SYNC & BACKUP
+    // =========================================================
+    window.forcePushToCloud = async function() { await saveCatalogToCloud(currentTools); };
 
     window.reprobeFirebase = async function() {
       showToast(currentLang === "zh" ? "正在重新偵測 Firebase 連線..." : "Re-probing Firebase connection...", "warn");
       const ok = await initFirebaseAndProbe();
-      if (ok) showToast(currentLang === "zh" ? "Firebase 雲端連線正常！" : "Firebase Cloud Live!", "success");
-      else if (cloudState.status === "rules_pending") showToast(currentLang === "zh" ? "已偵測區域，請先發佈 RTDB Rules。" : "Region detected — publish RTDB Rules first.", "warn");
-      else showToast(currentLang === "zh" ? "無法連線至 Firebase。" : "Unable to reach Firebase.", "error");
-    };
-
-    window.copyFirebaseRules = function() {
-      const txt = document.getElementById("firebaseRulesPre").textContent;
-      if (copyTextSafe(txt)) {
-        showToast(currentLang === "zh" ? "已複製 Firebase Rules JSON！" : "Firebase Rules JSON copied!", "success");
-      }
+      showToast(
+        ok ? (currentLang === "zh" ? "Firebase 雲端連線正常！" : "Firebase Cloud Live!") : (currentLang === "zh" ? "無法連線至 Firebase。" : "Unable to reach Firebase."),
+        ok ? "success" : "error"
+      );
     };
 
     window.armResetCloud = function() {
@@ -2876,8 +2839,7 @@
     };
     window.confirmResetCloud = async function() {
       disarmResetCloud();
-      const defaults = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
-      await saveCatalogToCloud(defaults);
+      await saveCatalogToCloud(JSON.parse(JSON.stringify(DEFAULT_TOOLS)));
     };
 
     window.downloadJsonBackup = function() {
@@ -2926,22 +2888,23 @@
       a.download = "index.html";
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast(currentLang === "zh" ? "已匯出單檔 index.html！" : "Exported standalone index.html!", "success");
+      showToast(currentLang === "zh" ? "已匯出單檔 index.html（不含任何密碼）！" : "Exported standalone index.html (zero passwords inside)!", "success");
     };
 
-    // Close modals on Escape key
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeToolModal();
+        closeDiagnosticsModal();
         closeAdminModal();
       }
     });
 
     // =========================================================
-    // 13. BOOT SEQUENCE
+    // 16. BOOT SEQUENCE
     // =========================================================
     (async function boot() {
       document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      loadLocalCaches();
       updateViewToggleUI();
       applyLanguage();
       await initFirebaseAndProbe();
