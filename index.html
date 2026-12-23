@@ -1614,7 +1614,7 @@
             <span id="adminCloudStatusText">Connecting...</span>
           </div>
           <div style="display:flex;align-items:center;gap:12px;color:var(--text-muted);">
-            <span id="adminCloudItemCount">15 tools</span>
+            <span id="adminCloudItemCount">16 tools</span>
             <span id="adminCloudLastSync">Last sync: —</span>
           </div>
         </div>
@@ -1680,6 +1680,7 @@
                       <option value="projectile">Projectile Motion Arc</option>
                       <option value="dissolving">Dissolving + AI Lab</option>
                       <option value="acid">Acid-Alkali pH Tubes</option>
+                      <option value="natural_indicator">Natural Plant Indicators</option>
                       <option value="photo">Photosynthesis Leaf</option>
                       <option value="marks">Class Group Marks</option>
                       <option value="report">Clear Student Report</option>
@@ -1792,9 +1793,9 @@
             </div>
 
             <div class="glass-card" style="padding:16px;border-color:rgba(244,63,94,0.35);">
-              <strong class="mono" style="font-size:12px;color:#fb7185;display:block;margin-bottom:8px;">Reset Catalog to Default 15 Tools</strong>
+              <strong class="mono" style="font-size:12px;color:#fb7185;display:block;margin-bottom:8px;">Reset Catalog to Default 16 Tools</strong>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" id="resetStep1Btn" class="btn btn-xs btn-danger" onclick="armResetCloud()">Reset to Default 15 Tools</button>
+                <button type="button" id="resetStep1Btn" class="btn btn-xs btn-danger" onclick="armResetCloud()">Reset to Default 16 Tools</button>
                 <button type="button" id="resetStep2Btn" class="btn btn-xs btn-danger hidden" onclick="confirmResetCloud()">Confirm Overwrite Cloud</button>
                 <button type="button" id="resetCancelBtn" class="btn btn-xs hidden" onclick="disarmResetCloud()">Cancel</button>
               </div>
@@ -1844,9 +1845,11 @@
       const LOCAL_TOOLS_KEY = "mr_yu_prep_room_tools_v6";
       const LOCAL_AUTH_KEY = "mr_yu_prep_room_auth_v6";
       const ADMIN_SESSION_KEY = "mr_yu_prep_room_admin_v6";
+      const DISMISSED_TOOLS_KEY = "mr_yu_prep_room_dismissed_v6";
+      const NEWLY_ADDED_TOOL_IDS = ["is-4"];
 
       // =========================================================
-      // 2. EXACT 15 CURATED TOOLS (EMBEDDED MARKER BLOCK)
+      // 2. EXACT 16 CURATED TOOLS (EMBEDDED MARKER BLOCK)
       // =========================================================
       /* __MR_YU_TOOLS_START__ */
       const DEFAULT_TOOLS = [
@@ -1940,7 +1943,7 @@
           tags: ["Challenge", "Simulation", "Mechanics", "HKDSE"]
         },
 
-        // Integrated Science (3 tools)
+        // Integrated Science (4 tools)
         {
           id: "is-1", category: "is", icon: "dissolving",
           url: "https://ylk2017.github.io/dissolving-investigation/",
@@ -1962,6 +1965,17 @@
           focusEn: "Indicator Testing & Scientific Conclusion",
           focusZh: "指示劑測試與科學結論建構",
           tags: ["Interactive", "Lab", "Simulation"]
+        },
+        {
+          id: "is-4", category: "is", icon: "natural_indicator",
+          url: "https://ylk2017.github.io/natural-indicator-lab/",
+          titleEn: "F.2 Natural Acid-Alkali Indicators Pre-ESR Lab (with AI)",
+          titleZh: "中二天然酸鹼指示劑探究實驗室（AI 導師）",
+          descEn: "Interactive pre-ESR inquiry lab testing Red Cabbage, Blueberry Skin, and Carrot extracts in acid and alkali—with visual colour-drop icons, live spot-plate previews, Peer Review Wall, Visible Growth Card, and Socratic AI Coach.",
+          descZh: "外評前熱身互動探究實驗，測試紫椰菜、藍莓皮及紅蘿蔔汁在酸與鹼中的變色；內設顏色滴液圖示、即時點滴板預覽、同儕互評牆、成長見證卡及蘇格拉底式 AI 導師。",
+          focusEn: "Natural Indicators & Visual Inquiry Scaffolding",
+          focusZh: "天然酸鹼指示劑與視覺化科學探究",
+          tags: ["AI", "Interactive", "Lab"]
         },
         {
           id: "is-3", category: "is", icon: "photo",
@@ -2347,6 +2361,22 @@
             <text x="225" y="218" fill="#6ee7b7" font-family="monospace" font-size="11" font-weight="700">pH 7</text>
             <text x="318" y="218" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="700">pH 12</text>
             <text x="26" y="34" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">ACID-ALKALI COLORIMETRY</text>
+          </svg>`,
+
+          natural_indicator: `<svg viewBox="0 0 480 260">${bg}
+            <rect x="64" y="58" width="352" height="148" rx="18" fill="rgba(15,23,42,0.55)" stroke="rgba(52,211,153,0.45)" stroke-width="2"/>
+            <circle cx="132" cy="112" r="24" fill="rgba(147,51,234,0.48)" stroke="#c084fc" stroke-width="2.4"/>
+            <circle cx="240" cy="112" r="24" fill="rgba(239,68,68,0.52)" stroke="#fb7185" stroke-width="2.4"/>
+            <circle cx="348" cy="112" r="24" fill="rgba(16,185,129,0.50)" stroke="#34d399" stroke-width="2.4"/>
+            <path d="M164 112 L206 112" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M272 112 L314 112" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="103" y="160" fill="#d8b4fe" font-family="monospace" font-size="10.5" font-weight="700">EXTRACT</text>
+            <text x="223" y="160" fill="#fda4af" font-family="monospace" font-size="10.5" font-weight="700">ACID</text>
+            <text x="325" y="160" fill="#6ee7b7" font-family="monospace" font-size="10.5" font-weight="700">ALKALI</text>
+            <circle cx="144" cy="184" r="6" fill="#9333ea"/><circle cx="164" cy="184" r="6" fill="#4f46e5"/><circle cx="184" cy="184" r="6" fill="#f97316"/>
+            <rect x="332" y="14" width="106" height="28" rx="8" fill="rgba(16,185,129,0.20)" stroke="#34d399" stroke-width="1.5"/>
+            <text x="350" y="32" fill="#34d399" font-family="monospace" font-size="11.5" font-weight="700">AI TUTOR</text>
+            <text x="26" y="34" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">NATURAL PLANT INDICATORS</text>
           </svg>`,
 
           photo: `<svg viewBox="0 0 480 260">${bg}
@@ -3477,12 +3507,49 @@
       // =========================================================
       // 11. FIREBASE REALTIME DATABASE MULTI-REGION SYNC
       // =========================================================
+      function normalizeToolUrl(u) {
+        return String(u || "").trim().toLowerCase().replace(/\/+$/, "");
+      }
+
+      function getDismissedToolIds() {
+        try {
+          const raw = safeGetStorage(DISMISSED_TOOLS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function mergeBuiltInTools(list) {
+        const next = Array.isArray(list) ? list.slice() : [];
+        const dismissed = getDismissedToolIds();
+        NEWLY_ADDED_TOOL_IDS.forEach(newId => {
+          if (dismissed.includes(newId)) return;
+          const def = DEFAULT_TOOLS.find(t => t.id === newId);
+          if (!def) return;
+          const defUrl = normalizeToolUrl(def.url);
+          const exists = next.some(t => t && (t.id === newId || normalizeToolUrl(t.url) === defUrl));
+          if (!exists) {
+            const afterAcid = next.findIndex(t => t && (t.id === "is-2" || normalizeToolUrl(t.url).includes("acid-alklai-interactive_esr")));
+            if (afterAcid >= 0) next.splice(afterAcid + 1, 0, JSON.parse(JSON.stringify(def)));
+            else {
+              let lastIs = -1;
+              next.forEach((t, idx) => { if (t && t.category === def.category) lastIs = idx; });
+              if (lastIs >= 0) next.splice(lastIs + 1, 0, JSON.parse(JSON.stringify(def)));
+              else next.push(JSON.parse(JSON.stringify(def)));
+            }
+          }
+        });
+        return next;
+      }
+
       function loadLocalCaches() {
         try {
           const rawT = safeGetStorage(LOCAL_TOOLS_KEY);
           if (rawT) {
             const p = JSON.parse(rawT);
-            if (Array.isArray(p) && p.length > 0) currentTools = p;
+            if (Array.isArray(p) && p.length > 0) currentTools = mergeBuiltInTools(p);
           }
         } catch (e) {}
         try {
@@ -3607,7 +3674,7 @@
             cloudState.status = "connected";
             cloudState.lastUpdatedAt = Date.now();
             if (Array.isArray(val) && val.length > 0) {
-              currentTools = val;
+              currentTools = mergeBuiltInTools(val);
               safeSetStorage(LOCAL_TOOLS_KEY, JSON.stringify(currentTools));
             }
             updateCloudUI();
@@ -3929,6 +3996,13 @@
       window.cancelPendingDelete = function () { pendingDeleteId = null; renderAdminManageList(); };
       window.confirmDeleteTool = async function (id) {
         pendingDeleteId = null;
+        if (NEWLY_ADDED_TOOL_IDS.includes(id)) {
+          const dismissed = getDismissedToolIds();
+          if (!dismissed.includes(id)) {
+            dismissed.push(id);
+            safeSetStorage(DISMISSED_TOOLS_KEY, JSON.stringify(dismissed));
+          }
+        }
         await saveCatalogToCloud(currentTools.filter(x => x.id !== id));
       };
 
@@ -3992,6 +4066,7 @@
       };
       window.confirmResetCloud = async function () {
         disarmResetCloud();
+        safeRemoveStorage(DISMISSED_TOOLS_KEY);
         await saveCatalogToCloud(JSON.parse(JSON.stringify(DEFAULT_TOOLS)));
       };
       window.downloadJsonBackup = function () {
